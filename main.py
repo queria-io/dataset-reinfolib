@@ -244,6 +244,9 @@ def main() -> None:
         ingest_urban_planning_areas(conn, sess, tiles=tiles)
         ingest_tile_layers(conn, sess, tiles=tiles)
 
+    with _ducklake_connect() as conn:
+        compact_source(conn)
+
     dbt = dbtRunner()
     for cmd in (
         ["deps"],
@@ -261,6 +264,32 @@ def main() -> None:
             _verify_land_coverage(conn)
     except duckdb.Error as exc:
         logger.warning("land coverage: 検証できなかった: %s", exc)
+
+
+def compact_source(conn: duckdb.DuckDBPyConnection) -> None:
+    """_source のテーブルの小さなファイルと削除ファイルを 1 つにまとめる。
+
+    取得はエリア・四半期やタイルごとに足すので、テーブルごとに数千の小さなファイルと、
+    タイルの差し替えで付いた削除ファイルが残る。ファイルごとの列の統計がカタログに
+    載るので、まとめないとカタログ (metadata.db) が大きくなり、読む人が接続のたびに
+    それを取得する。削除ファイルの付いたファイルは削除を反映して書き直し、残りの
+    小さなファイルは隣り合うものをまとめる。CALL で呼ぶ (SELECT の中では読み取り専用で
+    走り、カタログの変更が取り消される)
+    """
+    tables = [
+        row[0]
+        for row in conn.execute(
+            "SELECT table_name FROM duckdb_tables() "
+            "WHERE database_name = 'reinfolib' AND schema_name = '_source' ORDER BY 1"
+        ).fetchall()
+    ]
+    for table in tables:
+        name = _sql_str(table)
+        conn.execute(
+            f"CALL ducklake_rewrite_data_files('reinfolib', {name}, schema => '_source', delete_threshold => 0)"
+        )
+        conn.execute(f"CALL ducklake_merge_adjacent_files('reinfolib', {name}, schema => '_source')")
+    logger.info("compact: _source の %d テーブルのファイルをまとめた", len(tables))
 
 
 def ingest_trade_prices(
