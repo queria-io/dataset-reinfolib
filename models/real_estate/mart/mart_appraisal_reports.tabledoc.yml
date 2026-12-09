@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 鑑定評価書情報
-description: |-
-  地価公示の標準地について不動産鑑定士が作成した鑑定評価書の内容を、1 通 1 行で持つテーブルです。2022 年からで、評価額と各鑑定評価手法の結果、比準に用いた取引事例 5 件の価格を持ちます。
+title:
+  ja: 鑑定評価書情報
+  en: Appraisal report information
+description:
+  ja: |-
+    地価公示の標準地について不動産鑑定士が作成した鑑定評価書の内容を、1 通 1 行で持つテーブルです。2022 年からで、評価額と各鑑定評価手法の結果、比準に用いた取引事例 5 件の価格を持ちます。
 
-  - 1 つの標準地に評価書が 2 通あり、評価額は評価書ごとに違います。公表された公示価格は land_prices の current_price を使ってください
-  - land_prices とは year・prefecture_code・standard_lot_number で結合します
-  - 適用していない鑑定評価手法の価格は 0 です
+    - 1 つの標準地に評価書が 2 通あり、評価額は評価書ごとに違います。公表された公示価格は land_prices の current_price を使ってください
+    - land_prices とは year・prefecture_code・standard_lot_number で結合します
+    - 適用していない鑑定評価手法の価格は 0 です
+  en: |-
+    The contents of the appraisal reports that real estate appraisers prepared for the standard lots of the Official Land Price Announcement, one row per report. It starts in 2022 and has the appraised value, the result of each appraisal method, and the prices of the 5 transaction cases used for comparison.
+
+    - One standard lot has 2 reports, and the appraised value differs by report. For the published official price, use current_price in land_prices.
+    - Join with land_prices on year, prefecture_code, and standard_lot_number.
+    - The price of an appraisal method that was not applied is 0.
 sources:
   - reinfolib
 columns:

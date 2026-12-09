@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地価公示・地価調査ポイント
-description: |-
-  地価公示・都道府県地価調査の地点ごとの価格を、1 地点 1 年で 1 行に持つテーブルです。1995 年からで、所在地・座標・価格と前年比・地積・用途・最寄駅・法令上の規制を持ちます。
+title:
+  ja: 地価公示・地価調査ポイント
+  en: Official land price and prefectural land price survey points
+description:
+  ja: |-
+    地価公示・都道府県地価調査の地点ごとの価格を、1 地点 1 年で 1 行に持つテーブルです。1995 年からで、所在地・座標・価格と前年比・地積・用途・最寄駅・法令上の規制を持ちます。
 
-  - land_price_type で地価公示（0）と地価調査（1）を区別します
+    - land_price_type で地価公示（0）と地価調査（1）を区別します
+  en: |-
+    The prices at the points of the Official Land Price Announcement and the Prefectural Land Price Survey, one row per point per year. It starts in 1995 and has the address, coordinates, price and year-on-year change, lot area, land use, nearest station, and legal regulations.
+
+    - land_price_type tells the Official Land Price Announcement (0) from the Prefectural Land Price Survey (1).
 sources:
   - reinfolib
 columns:

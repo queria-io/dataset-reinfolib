@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 防火・準防火地域
-description: |-
-  防火地域・準防火地域のポリゴンを持つテーブルです。令和7年度の都市計画決定GISデータです。
+title:
+  ja: 防火・準防火地域
+  en: Fire prevention and quasi-fire prevention districts
+description:
+  ja: |-
+    防火地域・準防火地域のポリゴンを持つテーブルです。令和7年度の都市計画決定GISデータです。
 
-  - 範囲は概ねの位置で、重要事項説明や建築確認申請の根拠には使えません
-  - 地方公共団体が GIS データを出していない区域は含みません
-  - 設定年月日と告示番号は原典の文字列のままです（和暦・西暦・略記が混在）
+    - 範囲は概ねの位置で、重要事項説明や建築確認申請の根拠には使えません
+    - 地方公共団体が GIS データを出していない区域は含みません
+    - 設定年月日と告示番号は原典の文字列のままです（和暦・西暦・略記が混在）
+  en: |-
+    The polygons of fire prevention districts and quasi-fire prevention districts. The data is the City Planning Decision GIS Data for fiscal year 2025 (Reiwa 7).
+
+    - The extent is approximate and cannot be used as a basis for important matters explanations or building confirmation applications.
+    - Areas for which the local government does not publish GIS data are not included.
+    - The date of designation and the notice number are the source strings as they are (a mix of Japanese-era years, Western years, and abbreviations).
 sources:
   - reinfolib
 columns:
