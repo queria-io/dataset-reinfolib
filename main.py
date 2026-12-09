@@ -275,6 +275,13 @@ def compact_source(conn: duckdb.DuckDBPyConnection) -> None:
     それを取得する。削除ファイルの付いたファイルは削除を反映して書き直し、残りの
     小さなファイルは隣り合うものをまとめる。CALL で呼ぶ (SELECT の中では読み取り専用で
     走り、カタログの変更が取り消される)
+
+    DuckLake は、テーブルのファイルが、カタログの ducklake_schema_versions にある
+    そのテーブルの最初の版より前のスナップショットで足したものだと、
+    ducklake_merge_adjacent_files で InternalException
+    (Calling GetValueInternal on a value that is NULL) を出す。_source.trade_prices が
+    これに当たる。まとめるのはカタログを小さくするためで、行は変わらないので、
+    このときはそのテーブルをまとめずに次へ進む。失敗は計画の段階で起き、カタログは変わらない
     """
     tables = [
         row[0]
@@ -283,13 +290,26 @@ def compact_source(conn: duckdb.DuckDBPyConnection) -> None:
             "WHERE database_name = 'reinfolib' AND schema_name = '_source' ORDER BY 1"
         ).fetchall()
     ]
+    skipped = []
     for table in tables:
         name = _sql_str(table)
         conn.execute(
             f"CALL ducklake_rewrite_data_files('reinfolib', {name}, schema => '_source', delete_threshold => 0)"
         )
-        conn.execute(f"CALL ducklake_merge_adjacent_files('reinfolib', {name}, schema => '_source')")
-    logger.info("compact: _source の %d テーブルのファイルをまとめた", len(tables))
+        try:
+            conn.execute(f"CALL ducklake_merge_adjacent_files('reinfolib', {name}, schema => '_source')")
+        except duckdb.InternalException as exc:
+            logger.warning(
+                "compact: _source.%s のファイルをまとめられなかった: %s",
+                table,
+                str(exc).splitlines()[0],
+            )
+            skipped.append(table)
+    logger.info(
+        "compact: _source の %d テーブルのファイルをまとめた (まとめられなかったもの: %s)",
+        len(tables) - len(skipped),
+        ", ".join(skipped) or "なし",
+    )
 
 
 def ingest_trade_prices(
