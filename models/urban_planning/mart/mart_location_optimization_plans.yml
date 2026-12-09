@@ -4,9 +4,9 @@ models:
   - name: mart_location_optimization_plans
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: city_name
+      - name: city_and_county
       - name: kubun_id
       - name: zone_name
       - name: area_classification

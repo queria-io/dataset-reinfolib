@@ -1,9 +1,15 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: reinfolib
-title: 不動産情報ライブラリ
-description: |-
-  国土交通省の不動産情報ライブラリの API から取得した、全国の不動産取引価格・地価公示・地価調査・鑑定評価書、都市計画決定GISデータ、防災情報、重要土地等調査法の特別注視区域です。地点と区域は座標と形状を持ちます。
-  このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。
+title:
+  ja: 不動産情報ライブラリ
+  en: Real Estate Information Library
+description:
+  ja: |-
+    国土交通省の不動産情報ライブラリの API から取得した、全国の不動産取引価格・地価公示・地価調査・鑑定評価書、都市計画決定GISデータ、防災情報、重要土地等調査法の特別注視区域です。地点と区域は座標と形状を持ちます。
+    このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。
+  en: |-
+    Data from the API of the Real Estate Information Library of the Ministry of Land, Infrastructure, Transport and Tourism: real estate transaction prices, Official Land Price Announcement, Prefectural Land Price Survey, and appraisal reports for the whole country, City Planning Decision GIS Data, disaster prevention information, and the special watch areas under the Act on the Review and Regulation of the Use of Real Estate Around Important Facilities and on Remote Border Islands. Points and areas have coordinates and geometries.
+    This service uses the API function of the Real Estate Information Library of the Ministry of Land, Infrastructure, Transport and Tourism, but the timeliness, accuracy, and completeness of the information provided are not guaranteed.
 image: cover.png
 topics:
   - 不動産
@@ -57,7 +63,7 @@ spatial_coverage:
   - JP
 update_frequency: daily
 schemas:
-  - name: main
+  - name: real_estate
     title: 不動産価格情報
   - name: urban_planning
     title: 都市計画決定GISデータ

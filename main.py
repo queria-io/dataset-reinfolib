@@ -1148,7 +1148,7 @@ def _verify_land_coverage(conn: duckdb.DuckDBPyConnection) -> None:
     prefs = {
         r[0]
         for r in conn.execute(
-            "SELECT DISTINCT prefecture_code FROM reinfolib.main.mart_land_prices"
+            "SELECT DISTINCT prefecture_code FROM reinfolib.real_estate.land_prices"
         ).fetchall()
     }
     missing = {f"{i:02d}" for i in range(1, 48)} - prefs
@@ -1158,7 +1158,7 @@ def _verify_land_coverage(conn: duckdb.DuckDBPyConnection) -> None:
         logger.info("land coverage: 47都道府県すべてに地価データあり")
 
     total = conn.execute(
-        "SELECT count(*) FROM reinfolib.main.mart_land_prices"
+        "SELECT count(*) FROM reinfolib.real_estate.land_prices"
     ).fetchone()[0]
     logger.info("land coverage: 総地点数(全年) %d", total)
 

@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- XKT025 の properties を列に開く。1 行が 250m メッシュ 1 つ（タイルの境界にかかる
 -- メッシュは隣のタイルにも入る）。

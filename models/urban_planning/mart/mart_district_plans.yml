@@ -4,9 +4,9 @@ models:
   - name: mart_district_plans
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: city_name
+      - name: city_and_county
       - name: plan_name
       - name: plan_type
       - name: kubun_id

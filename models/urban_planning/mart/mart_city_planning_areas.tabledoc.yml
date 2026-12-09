@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都市計画区域・区域区分
+  en: City planning areas and area divisions
+description:
+  ja: |-
+    都市計画区域・市街化区域・市街化調整区域のポリゴンを、市区町村と区域区分の組ごとに 1 行で持つテーブルです。地点が市街化区域か市街化調整区域かの判定に使えます。
+
+    - 範囲は概ねの位置で、重要事項説明や建築確認申請の根拠には使えません
+    - 地方公共団体が GIS データを出していない区域は含みません
+    - 設定年月日と告示番号は原典の文字列のままです（和暦・西暦・略記が混在）
+  en: |-
+    The polygons of city planning areas, urbanization promotion areas, and urbanization control areas, one row per combination of municipality and area division. You can use it to determine whether a point is in an urbanization promotion area or an urbanization control area.
+
+    - The extent is approximate and cannot be used as a basis for important matters explanations or building confirmation applications.
+    - Areas for which the local government does not publish GIS data are not included.
+    - The date of designation and the notice number are the source strings as they are (a mix of Japanese-era years, Western years, and abbreviations).
+sources:
+  - reinfolib
+columns:
+  - name: prefecture_code
+    title: 都道府県コード
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: city_code
+    title: 市区町村コード
+    entity: city
+  - name: city_and_county
+    title: 市区町村名
+  - name: kubun_id
+    title: 区分コード
+    description: 21=都市計画区域、22=市街化区域、23=市街化調整区域
+  - name: area_classification
+    title: 区域区分
+  - name: decision_date
+    title: 設定年月日
+    description: 最終告示日。原典が和暦・西暦・略記の混在した文字列で公開しているため、そのまま収録している
+  - name: decision_classification
+    title: 設定区分
+  - name: decision_maker
+    title: 設定者名
+  - name: notice_number
+    title: 告示番号
+    description: 最終告示の番号
+  - name: first_notice_number
+    title: 当初告示番号
+  - name: first_decision_date
+    title: 当初決定日
+  - name: geom
+    title: 区域のポリゴン
+    description: EPSG:6668。原典が分割して配信する区域を、市区町村・区域区分ごとに結合したもの

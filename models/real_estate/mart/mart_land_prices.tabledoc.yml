@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地価公示・地価調査ポイント
-description: |-
-  地価公示・都道府県地価調査の地点ごとの価格を、1 地点 1 年で 1 行に持つテーブルです。1995 年からで、所在地・座標・価格と前年比・地積・用途・最寄駅・法令上の規制を持ちます。
+title:
+  ja: 地価公示・地価調査ポイント
+  en: Official land price and prefectural land price survey points
+description:
+  ja: |-
+    地価公示・都道府県地価調査の地点ごとの価格を、1 地点 1 年で 1 行に持つテーブルです。1995 年からで、所在地・座標・価格と前年比・地積・用途・最寄駅・法令上の規制を持ちます。
 
-  - land_price_type で地価公示（0）と地価調査（1）を区別します
+    - land_price_type で地価公示（0）と地価調査（1）を区別します
+  en: |-
+    The prices at the points of the Official Land Price Announcement and the Prefectural Land Price Survey, one row per point per year. It starts in 1995 and has the address, coordinates, price and year-on-year change, lot area, land use, nearest station, and legal regulations.
+
+    - land_price_type tells the Official Land Price Announcement (0) from the Prefectural Land Price Survey (1).
 sources:
   - reinfolib
 columns:
@@ -21,13 +28,13 @@ columns:
   - name: prefecture_code
     title: 都道府県コード
     entity: prefecture
-  - name: prefecture_name
+  - name: prefecture
     title: 都道府県名
   - name: city_code
     title: 市区町村コード
     description: 市区町村コード 5 桁（チェックディジット無し）
     entity: city
-  - name: municipality_name
+  - name: city_and_county
     title: 市区町村名
     description: 市区町村名。政令指定都市の区は「横浜市南区」の形
   - name: place_name
@@ -70,7 +77,7 @@ columns:
     title: 前面道路の状況
   - name: front_road_width
     title: 前面道路の幅員
-    description: 0.1m 単位。60 は幅員 6.0m を表す。0 と 9999 は幅員を表さない。0 は駅前広場に面する地点などに付く。mart_appraisal_reports の front_road_width は m 単位
+    description: 0.1m 単位。60 は幅員 6.0m を表す。0 と 9999 は幅員を表さない。0 は駅前広場に面する地点などに付く。appraisal_reports の front_road_width は m 単位
   - name: zoning_use_category
     title: 用途地域
   - name: building_coverage_ratio

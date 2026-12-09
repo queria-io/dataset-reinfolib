@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- raw_appraisal_reports は鑑定評価書 1 通を 1 行とし、109 項目を JSON 文字列で
 -- 保持している。ここで各項目を取り出して構造化する。項目ごとに
@@ -6,7 +5,7 @@
 -- 109 項目ではその確保がランナーのメモリ上限を超えるので、from_json で 1 行を
 -- 1 回だけ構造体に開く。
 -- 標準地番号は「地域名 + 用途区分コード + '-' + 連番」で組み立てる。住宅地
--- (用途区分コード 00) だけは用途区分コードを付けない。mart_land_prices の
+-- (用途区分コード 00) だけは用途区分コードを付けない。land_prices の
 -- standard_lot_number と同じ表記になる。
 with parsed as (
     select

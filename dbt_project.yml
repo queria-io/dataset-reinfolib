@@ -17,27 +17,30 @@ clean-targets:
 models:
   reinfolib:
     +database: reinfolib
-    main:
+    real_estate:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
     urban_planning:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
     disaster:
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
     regulation:
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
+
+vars:
+  public_names: true

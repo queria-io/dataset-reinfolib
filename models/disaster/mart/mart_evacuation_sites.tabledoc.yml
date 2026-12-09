@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 指定緊急避難場所
-description: |-
-  国土地理院の指定緊急避難場所の位置を、対応する災害の種類（洪水・土砂災害・高潮・地震・津波・大規模な火事・内水氾濫・火山現象）とともに持つテーブルです。
+title:
+  ja: 指定緊急避難場所
+  en: Designated emergency evacuation sites
+description:
+  ja: |-
+    国土地理院の指定緊急避難場所の位置を、対応する災害の種類（洪水・土砂災害・高潮・地震・津波・大規模な火事・内水氾濫・火山現象）とともに持つテーブルです。
 
-  - 対応する災害は避難場所ごとに違うので、災害の種類で絞ってから使ってください
-  - 最新の状況は市町村に確認してください
+    - 対応する災害は避難場所ごとに違うので、災害の種類で絞ってから使ってください
+    - 最新の状況は市町村に確認してください
+  en: |-
+    The locations of the designated emergency evacuation sites of the Geospatial Information Authority of Japan, with the types of disasters each site is designated for (flood, sediment disaster, storm surge, earthquake, tsunami, large fire, pluvial flooding, and volcanic phenomena).
+
+    - The disasters a site supports differ by site, so filter by disaster type before you use it.
+    - Check the latest status with the municipality.
 sources:
   - reinfolib
   - hinanbasho

@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- XGT001 の properties を列に開く。避難場所は点なので、タイルの境界で切られない。
 with parsed as (

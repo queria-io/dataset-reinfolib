@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: mart_disaster_history
+  - name: mart_past_disasters
     columns:
       - name: disaster_type_code
       - name: disaster_type
