@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 不動産取引価格情報
-description: 全国の不動産の取引価格と成約価格を、1 件 1 行で持つテーブルです。物件の種類・所在地・価格・面積・単価・建築年・構造・都市計画・取引時期を持ちます。
+title:
+  ja: 不動産取引価格情報
+  en: Real estate transaction prices
+description:
+  ja: |-
+    全国の不動産の取引価格と成約価格を、1 件 1 行で持つテーブルです。物件の種類・所在地・価格・面積・単価・建築年・構造・都市計画・取引時期を持ちます。
+  en: |-
+    The transaction prices and contract prices of real estate across Japan, one row per transaction. It has the property type, location, price, area, unit price, year built, structure, city planning, and transaction period.
 sources:
   - reinfolib
 columns:

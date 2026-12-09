@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地形区分に基づく液状化の発生傾向
-description: |-
-  国土交通省都市局の「地形区分に基づく液状化の発生傾向図」を、250m メッシュごとに微地形区分と液状化の発生傾向で持つテーブルです。
+title:
+  ja: 地形区分に基づく液状化の発生傾向
+  en: Liquefaction tendency based on landform classification
+description:
+  ja: |-
+    国土交通省都市局の「地形区分に基づく液状化の発生傾向図」を、250m メッシュごとに微地形区分と液状化の発生傾向で持つテーブルです。
 
-  - 地形から見た相対的な傾向で、特定の地震や震度を想定した危険度ではありません
-  - 埋立地や盛土などの人工改変地の細かい位置は反映されていません
-  - 水部（河道・湖沼）は原則として評価していません
+    - 地形から見た相対的な傾向で、特定の地震や震度を想定した危険度ではありません
+    - 埋立地や盛土などの人工改変地の細かい位置は反映されていません
+    - 水部（河道・湖沼）は原則として評価していません
+  en: |-
+    The "Liquefaction Tendency Map Based on Landform Classification" of the City Bureau of the Ministry of Land, Infrastructure, Transport and Tourism, with the micro-landform classification and the liquefaction tendency for each 250 m mesh.
+
+    - The tendency is relative and based on landform. It is not a hazard level for a specific earthquake or seismic intensity.
+    - The detailed locations of artificially altered land, such as reclaimed land and embankments, are not reflected.
+    - Water bodies (river channels and lakes) are generally not evaluated.
 sources:
   - reinfolib
   - toshi_tobou_tk_000038

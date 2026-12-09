@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 災害履歴
-description: |-
-  国土調査（土地履歴調査）の災害履歴を、災害の種類・発生年月日・出典の資料とともに持つテーブルです。浸水・がけ崩れ・地すべり・液状化・津波などの記録で、形状は点・線・面が混ざります。
+title:
+  ja: 災害履歴
+  en: Disaster history
+description:
+  ja: |-
+    国土調査（土地履歴調査）の災害履歴を、災害の種類・発生年月日・出典の資料とともに持つテーブルです。浸水・がけ崩れ・地すべり・液状化・津波などの記録で、形状は点・線・面が混ざります。
 
-  - 土地履歴調査を実施した地域だけの記録で、全国を網羅していません
-  - 記録が無い場所には、調査していない場所が含まれます
+    - 土地履歴調査を実施した地域だけの記録で、全国を網羅していません
+    - 記録が無い場所には、調査していない場所が含まれます
+  en: |-
+    The disaster history of the national land survey (land history survey), with the disaster type, the date of occurrence, and the source document. It records floods, slope failures, landslides, liquefaction, tsunamis, and others, and the geometries are a mix of points, lines, and polygons.
+
+    - It covers only the areas where a land history survey was conducted and does not cover the whole country.
+    - Places with no record include places that were not surveyed.
 sources:
   - reinfolib
   - download
