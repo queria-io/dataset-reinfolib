@@ -49,7 +49,7 @@ ORDER BY year;
 - 地価の `current_price` は円/㎡です。`front_road_width` の単位は `land_prices` が 0.1m、`appraisal_reports` が m で、テーブルによって違います
 - 取引価格は個々の取引なので外れ値を含みます。地域の相場を見るときは平均より中央値を使い、件数の少ない地区は避けてください。面積や価格は元データの段階で丸めや上限（「2000㎡以上」など）が入っているため、そのまま平均すると偏ります
 - 取引時期は `year` と `quarter`（四半期）までで、日付は公開されていません。`trade_price` を建物込みで比較するときは `property_type` を統一し、`price_category` に取引価格と成約価格が混在するので比較するときは絞ってください
-- 市区町村コード（`city_code`）で lg_code や address_br と結合できます。地点の列（`geom`）を持つのは `land_prices` と `appraisal_reports` で、`trade_prices` は地区名までしか位置を持たないため空間結合はできません
+- 市区町村コード（`city_code`）で、address_br の `addresses.cities` などの `city_code` と結合できます。地点の列（`geom`）を持つのは `land_prices` と `appraisal_reports` で、`trade_prices` は地区名までしか位置を持たないため空間結合はできません
 - 都市計画の区域は市区町村ごとの行に分かれているので、都道府県や全国の面積を見るときは合算してください。区域が無い場所には「指定が無い」場所のほかに「収録していない」場所が含まれます
 - 洪水・土砂災害などの浸水想定や警戒区域は、このデータセットではなく nlftp の hazard スキーマにあります
 

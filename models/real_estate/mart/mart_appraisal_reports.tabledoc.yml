@@ -16,7 +16,7 @@ columns:
     entity: prefecture
   - name: city_code
     title: 市区町村コード
-    description: 5桁。lg_code や address_br と結合できる
+    description: 5桁。address_br の addresses.cities などの city_code と結合できる
     entity: city
   - name: use_division_code
     title: 用途区分コード
