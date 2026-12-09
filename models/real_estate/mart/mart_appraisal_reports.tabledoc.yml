@@ -3,8 +3,8 @@ title: 鑑定評価書情報
 description: |-
   地価公示の標準地について不動産鑑定士が作成した鑑定評価書の内容を、1 通 1 行で持つテーブルです。2022 年からで、評価額と各鑑定評価手法の結果、比準に用いた取引事例 5 件の価格を持ちます。
 
-  - 1 つの標準地に評価書が 2 通あり、評価額は評価書ごとに違います。公表された公示価格は mart_land_prices の current_price を使ってください
-  - mart_land_prices とは year・prefecture_code・standard_lot_number で結合します
+  - 1 つの標準地に評価書が 2 通あり、評価額は評価書ごとに違います。公表された公示価格は land_prices の current_price を使ってください
+  - land_prices とは year・prefecture_code・standard_lot_number で結合します
   - 適用していない鑑定評価手法の価格は 0 です
 sources:
   - reinfolib
@@ -23,7 +23,7 @@ columns:
     description: 00=住宅地、03=宅地見込地、05=商業地、07=準工業地、09=工業地、10=調整区域内宅地、13=現況林地、20=林地（都道府県地価調査）
   - name: standard_lot_number
     title: 標準地番号
-    description: mart_land_prices の standard_lot_number と同じ表記。一意なのは都道府県の中だけ
+    description: land_prices の standard_lot_number と同じ表記。一意なのは都道府県の中だけ
   - name: district_name
     title: 地域名
   - name: use_category
@@ -87,7 +87,7 @@ columns:
     title: 前面道路の高低位置
   - name: front_road_width
     title: 前面道路の幅員
-    description: m。0 は幅員を表さず、駅前広場に面する地点などに付く。mart_land_prices の front_road_width は 0.1m 単位
+    description: m。0 は幅員を表さず、駅前広場に面する地点などに付く。land_prices の front_road_width は 0.1m 単位
   - name: front_road_pavement
     title: 前面道路の舗装状況
   - name: front_road_type
@@ -293,7 +293,7 @@ columns:
     description: ㎡
   - name: published_price
     title: 公示価格
-    description: 鑑定評価書に記載された価格。円/㎡。公表された公示価格とは一致しないことがあり、公表値は mart_land_prices の current_price にある
+    description: 鑑定評価書に記載された価格。円/㎡。公表された公示価格とは一致しないことがあり、公表値は land_prices の current_price にある
   - name: change_rate
     title: 変動率
     description: この鑑定評価書の評価額の対前年変動率。%
