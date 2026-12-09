@@ -9,12 +9,12 @@ columns:
     description: 宅地(土地と建物)、土地、中古マンション等、農地、林地
   - name: region
     title: 地域
-  - name: municipality_code
+  - name: city_code
     title: 市区町村コード
     entity: city
   - name: prefecture
     title: 都道府県名
-  - name: municipality
+  - name: city_and_county
     title: 市区町村名
   - name: district_name
     title: 地区名

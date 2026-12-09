@@ -1,13 +1,12 @@
-{{ config(materialized='view') }}
 
 -- XKT001 の geometry はタイル境界で切り出された断片で、無効なリングを含むものが
 -- 5% ほどある。ST_MakeValid が返す GEOMETRYCOLLECTION から面だけを取り出して、
 -- mart での結合に渡せる形にそろえる。
 select
-    prefecture as prefecture_name,
+    prefecture as prefecture,
     left(city_code, 2) as prefecture_code,
     city_code,
-    city_name,
+    city_name as city_and_county,
     kubun_id,
     area_classification_ja as area_classification,
     nullif(decision_date, '') as decision_date,

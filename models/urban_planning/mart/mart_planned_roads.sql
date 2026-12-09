@@ -4,9 +4,9 @@
 -- 過大になる。属性が同じ断片をまとめて 1 つに戻す。
 select
     prefecture_code,
-    prefecture_name,
+    prefecture,
     city_code,
-    city_name,
+    city_and_county,
     kubun_id,
     road_type,
     decision_classification,

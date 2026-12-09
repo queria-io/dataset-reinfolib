@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- raw_land_prices は properties を JSON 文字列で保持しているため、
 -- ここで json_extract により各フィールドを取り出して構造化する。
@@ -12,7 +11,7 @@ select
     _year as year,
     json_extract_string(properties, '$.standard_lot_number_ja') as standard_lot_number,
     json_extract_string(properties, '$.prefecture_code') as prefecture_code,
-    json_extract_string(properties, '$.prefecture_name_ja') as prefecture_name,
+    json_extract_string(properties, '$.prefecture_name_ja') as prefecture,
     json_extract_string(properties, '$.city_code') as city_code,
     -- 市は city_county_name_ja、区町村は ward_town_village_name_ja に入る。
     -- 政令指定都市の区は「市＋区」、郡の町村は郡名を除いた町村名にする。
@@ -24,7 +23,7 @@ select
                 || coalesce(json_extract_string(properties, '$.ward_town_village_name_ja'), '')
         end,
         ''
-    ) as municipality_name,
+    ) as city_and_county,
     json_extract_string(properties, '$.place_name_ja') as place_name,
     json_extract_string(properties, '$.location') as location,
     try_cast(regexp_replace(json_extract_string(properties, '$.u_current_years_price_ja'), '[^0-9]', '', 'g') as bigint) as current_price,

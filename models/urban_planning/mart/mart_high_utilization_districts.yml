@@ -4,9 +4,9 @@ models:
   - name: mart_high_utilization_districts
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: city_name
+      - name: city_and_county
       - name: district_name
       - name: district_type
       - name: kubun_id

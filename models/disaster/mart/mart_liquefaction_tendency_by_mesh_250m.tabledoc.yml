@@ -13,7 +13,7 @@ columns:
   - name: mesh_code
     title: 250m メッシュコード
     description: 10 桁。3 次メッシュ（8 桁）を 2 分の 1、4 分の 1 に分けた番号を続けたもの
-  - name: mesh3_code
+  - name: mesh_1km_code
     title: 3 次メッシュコード
     description: mesh_code の先頭 8 桁。1km メッシュの統計と結合するときに使う
   - name: landform_code

@@ -4,9 +4,9 @@ models:
   - name: mart_use_districts
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: city_name
+      - name: city_and_county
       - name: use_district_code
       - name: use_district
       - name: decision_date

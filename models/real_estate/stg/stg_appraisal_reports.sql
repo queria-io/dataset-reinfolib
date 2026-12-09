@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- raw_appraisal_reports は鑑定評価書 1 通を 1 行とし、109 項目を JSON 文字列で
 -- 保持している。ここで各項目を取り出して構造化する。項目ごとに

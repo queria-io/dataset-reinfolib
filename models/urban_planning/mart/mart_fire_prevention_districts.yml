@@ -4,9 +4,9 @@ models:
   - name: mart_fire_prevention_districts
     columns:
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: city_name
+      - name: city_and_county
       - name: kubun_id
       - name: fire_prevention_district
       - name: decision_date

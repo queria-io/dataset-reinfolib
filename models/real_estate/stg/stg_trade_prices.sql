@@ -1,11 +1,10 @@
-{{ config(materialized='view') }}
 
 select
     "Type" as property_type,
     "Region" as region,
-    "MunicipalityCode" as municipality_code,
+    "MunicipalityCode" as city_code,
     "Prefecture" as prefecture,
-    "Municipality" as municipality,
+    "Municipality" as city_and_county,
     "DistrictName" as district_name,
     try_cast("TradePrice" as bigint) as trade_price,
     try_cast("PricePerUnit" as bigint) as price_per_unit,

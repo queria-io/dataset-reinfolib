@@ -9,9 +9,9 @@ models:
       - name: year
       - name: standard_lot_number
       - name: prefecture_code
-      - name: prefecture_name
+      - name: prefecture
       - name: city_code
-      - name: municipality_name
+      - name: city_and_county
       - name: place_name
       - name: location
       - name: current_price

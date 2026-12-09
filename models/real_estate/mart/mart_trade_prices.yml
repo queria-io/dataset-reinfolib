@@ -5,9 +5,9 @@ models:
     columns:
       - name: property_type
       - name: region
-      - name: municipality_code
+      - name: city_code
       - name: prefecture
-      - name: municipality
+      - name: city_and_county
       - name: district_name
       - name: trade_price
       - name: price_per_unit

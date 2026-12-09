@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- XKT002 の properties を列に開く。geometry はタイル境界で切り出された断片で、
 -- 無効なリングを含むものがあるので ST_MakeValid を通してから mart で結合する。
@@ -25,9 +24,9 @@ with parsed as (
 
 cols as (
     select
-        nullif(p.prefecture, '') as prefecture_name,
+        nullif(p.prefecture, '') as prefecture,
         nullif(p.city_code, '') as city_code,
-        nullif(p.city_name, '') as city_name,
+        nullif(p.city_name, '') as city_and_county,
         p.youto_id as use_district_code,
         nullif(p.use_area_ja, '') as use_district,
         nullif(p.u_floor_area_ratio_ja, '') as floor_area_ratio_text,

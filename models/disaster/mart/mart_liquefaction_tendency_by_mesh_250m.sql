@@ -33,7 +33,7 @@ corners as (
 
 select
     mesh_code,
-    left(mesh_code, 8) as mesh3_code,
+    left(mesh_code, 8) as mesh_1km_code,
     landform_code,
     landform,
     liquefaction_level,

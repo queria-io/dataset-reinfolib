@@ -57,7 +57,7 @@ spatial_coverage:
   - JP
 update_frequency: daily
 schemas:
-  - name: main
+  - name: real_estate
     title: 不動産価格情報
   - name: urban_planning
     title: 都市計画決定GISデータ

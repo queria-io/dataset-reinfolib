@@ -1,4 +1,3 @@
-{{ config(materialized='view') }}
 
 -- XNT001 は区域名だけを持つ。geometry はタイル境界で切り出された断片。
 select

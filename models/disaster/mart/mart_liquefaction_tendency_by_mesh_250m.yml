@@ -1,10 +1,10 @@
 version: 2
 
 models:
-  - name: mart_liquefaction_tendency
+  - name: mart_liquefaction_tendency_by_mesh_250m
     columns:
       - name: mesh_code
-      - name: mesh3_code
+      - name: mesh_1km_code
       - name: landform_code
       - name: landform
       - name: liquefaction_level
