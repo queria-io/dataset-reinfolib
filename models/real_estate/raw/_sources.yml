@@ -6,6 +6,7 @@ sources:
     schema: _source
     tables:
       - name: trade_prices
+      - name: trade_price_station_points
       - name: land_prices
       - name: appraisal_reports
       - name: urban_planning_areas

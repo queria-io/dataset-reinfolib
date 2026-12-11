@@ -184,3 +184,17 @@ REINFOLIB_API_KEY=... scripts/build.sh
 手元で実行するときは、データセットに書き込める Queria の API トークンを `FDL_TOKEN` に設定するか、先に `queria login` を実行します。
 
 取引価格・地価・タイルの区域は増分で取得します。取得済みのデータと取得の状態は `_source` スキーマのテーブルに置き、前回のバージョンから引き継いで続きから取得します。
+
+## 最寄り駅ポイントの試験取得
+
+国土交通省の[ポイント API（XPT001）](https://www.reinfolib.mlit.go.jp/help/apiManual/xpt001)から、指定した z11 の 1 タイルについて当年と前年の取引価格・成約価格をローカル DuckDB に取り込みます。通常の更新からは試験テーブルを作りません。
+
+既存の `REINFOLIB_API_KEY` を設定した環境で実行します。
+
+```bash
+export REINFOLIB_STATION_PILOT_DIR="$(mktemp -d)"
+export REINFOLIB_STATION_PILOT_TILE=1828,752
+uv run python main.py station_points_pilot
+```
+
+出力は指定ディレクトリの `reinfolib.duckdb` にある `real_estate.trade_price_station_points` です。同じディレクトリを使うとタイルの取得履歴を引き継ぎます。`geom` は最寄り駅の地点（EPSG:6668）です。取引・成約双方の情報に同じ取引が掲載される場合があり、原典に取引 ID はありません。地点は物件の所在地を示さないため、既存の取引価格テーブルとの取引単位の結合には使えません。

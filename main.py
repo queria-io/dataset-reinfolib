@@ -104,6 +104,13 @@ TILE_REFRESH_INTERVAL_DAYS = 30
 # 取得の失敗がこの回数続いたら、API 側の障害とみなしてそのレイヤーを打ち切る。
 TILE_MAX_CONSECUTIVE_FAILURES = 3
 
+# -- XPT001: 取引価格・成約価格の最寄り駅地点 --
+TRADE_STATION_TABLE = "reinfolib._source.trade_price_station_points"
+TRADE_STATION_TILE_STATE = "reinfolib._source.trade_price_station_point_tile_state"
+TRADE_STATION_BUDGET_SECONDS = 15 * 60
+TRADE_STATION_REQUEST_INTERVAL_SECONDS = 1
+TRADE_STATION_PILOT_TARGET = "station_points_pilot"
+
 # -- XKT001: 都市計画決定GISデータ (都市計画区域・区域区分) --
 URBAN_TABLE = "reinfolib._source.urban_planning_areas"
 URBAN_TILE_STATE = "reinfolib._source.urban_planning_tile_state"
@@ -211,6 +218,9 @@ def _ducklake_connect() -> Generator[duckdb.DuckDBPyConnection]:
 
 def main() -> None:
     target = os.environ.get("DBT_TARGET", sys.argv[1] if len(sys.argv) > 1 else "default")
+    if target == TRADE_STATION_PILOT_TARGET:
+        run_trade_station_pilot()
+        return
 
     api_key = os.environ["REINFOLIB_API_KEY"]
     areas = [f"{a:02d}" for a in range(1, 48)]
@@ -264,6 +274,39 @@ def main() -> None:
             _verify_land_coverage(conn)
     except duckdb.Error as exc:
         logger.warning("land coverage: 検証できなかった: %s", exc)
+
+
+def run_trade_station_pilot() -> None:
+    """XPT001 の 1 タイルを作業者指定のローカル DuckDB に取り込む。"""
+    if os.environ.get("FDL_REMOTE"):
+        raise SystemExit("station_points_pilot はローカル専用です")
+    directory = os.environ.get("REINFOLIB_STATION_PILOT_DIR")
+    tile = os.environ.get("REINFOLIB_STATION_PILOT_TILE", "")
+    if not directory:
+        raise SystemExit("REINFOLIB_STATION_PILOT_DIR に作業ディレクトリを指定してください")
+    try:
+        x, y = (int(value) for value in tile.split(","))
+    except ValueError as exc:
+        raise SystemExit("REINFOLIB_STATION_PILOT_TILE に z11 の x,y を指定してください") from exc
+    if not (0 <= x < 2**TILE_Z and 0 <= y < 2**TILE_Z):
+        raise SystemExit("REINFOLIB_STATION_PILOT_TILE の x,y が z11 の範囲外です")
+
+    path = Path(directory)
+    path.mkdir(parents=True, exist_ok=True)
+    with (
+        duckdb.connect(str(path / "reinfolib.duckdb")) as conn,
+        _api_session(os.environ["REINFOLIB_API_KEY"]) as session,
+    ):
+        conn.execute("CREATE SCHEMA IF NOT EXISTS reinfolib._source")
+        if not ingest_trade_station_points(conn, session, tile=(x, y)):
+            raise SystemExit("XPT001 の試験タイルを取得できませんでした")
+
+    result = dbtRunner().invoke([
+        "run", "--target", TRADE_STATION_PILOT_TARGET,
+        "--select", "+mart_trade_price_station_points",
+    ])
+    if not result.success:
+        raise SystemExit("dbt run failed for station_points_pilot")
 
 
 def compact_source(conn: duckdb.DuckDBPyConnection) -> None:
@@ -898,7 +941,23 @@ def _api_session(api_key: str) -> Generator[requests.Session]:
 def _fetch_features(
     session: requests.Session, endpoint: str, *, z: int, x: int, y: int
 ) -> list[dict]:
-    """タイル 1 枚分を GeoJSON で取得し features を返す。
+    body = _fetch_geojson(session, endpoint, z=z, x=x, y=y)
+    features = body.get("features", []) if isinstance(body, dict) else []
+    # 形状の無い feature は ST_GeomFromGeoJSON に渡さない。
+    return [f for f in features if isinstance(f, dict) and f.get("geometry")]
+
+
+def _fetch_geojson(
+    session: requests.Session,
+    endpoint: str,
+    *,
+    z: int,
+    x: int,
+    y: int,
+    extra_params: dict[str, str] | None = None,
+    empty_on_not_found: bool = True,
+) -> dict:
+    """タイル 1 枚分を GeoJSON で取得する。
 
     API キーはヘッダで送る。requests がリダイレクト時に落とすのは Authorization
     などの既知のヘッダだけで、独自ヘッダは別ホストへも再送されてしまうため、
@@ -906,18 +965,20 @@ def _fetch_features(
     """
     resp = session.get(
         f"https://www.reinfolib.mlit.go.jp/ex-api/external/{endpoint}",
-        params={"response_format": "geojson", "z": str(z), "x": str(x), "y": str(y)},
+        params={
+            "response_format": "geojson",
+            "z": str(z),
+            "x": str(x),
+            "y": str(y),
+            **(extra_params or {}),
+        },
         timeout=60,
         allow_redirects=False,
     )
-    if resp.status_code == 404:
-        return []
+    if empty_on_not_found and resp.status_code == 404:
+        return {"type": "FeatureCollection", "features": []}
     resp.raise_for_status()
-    body = resp.json()
-    features = body.get("features", []) if isinstance(body, dict) else []
-    # 形状の無い feature は geometry が "{}" になり、stg の ST_GeomFromGeoJSON が
-    # 1 行でも当たると dbt run ごと落ちるので、ここで落とす
-    return [f for f in features if isinstance(f, dict) and f.get("geometry")]
+    return resp.json()
 
 
 def _ingest_tiles(
@@ -930,6 +991,7 @@ def _ingest_tiles(
     tiles: list[tuple[int, int]],
     fetch_rows: Callable[[int, int], list[dict]],
     deadline: float,
+    refresh_cutoff: date | None = None,
 ) -> None:
     """タイル単位の取得を予算の中で進め、table のタイルごとの行を入れ替える。
 
@@ -939,7 +1001,7 @@ def _ingest_tiles(
     """
     state = _load_tile_state(conn, state_table)
     today = date.today()
-    cutoff = today - timedelta(days=TILE_REFRESH_INTERVAL_DAYS)
+    cutoff = refresh_cutoff or today - timedelta(days=TILE_REFRESH_INTERVAL_DAYS)
     pending = [t for t in tiles if t not in state]
     refreshable = sorted(
         (t for t in tiles if state.get(t) is not None and state[t] <= cutoff),
@@ -947,12 +1009,11 @@ def _ingest_tiles(
     )
     queue = pending + refreshable
     logger.info(
-        "%s: %d/%d タイル取得済み (未取得=%d, %d日以上前=%d, 残り予算%d分)",
+        "%s: %d/%d タイル取得済み (未取得=%d, 再取得対象=%d, 残り予算%d分)",
         label,
         len(state),
         len(tiles),
         len(pending),
-        TILE_REFRESH_INTERVAL_DAYS,
         len(refreshable),
         max(0, int(deadline - time.monotonic())) // 60,
     )
@@ -1131,6 +1192,93 @@ def ingest_tile_layers(
         )
         if time.monotonic() >= deadline:
             break
+
+
+def ingest_trade_station_points(
+    conn: duckdb.DuckDBPyConnection,
+    session: requests.Session,
+    *,
+    tile: tuple[int, int],
+) -> bool:
+    """XPT001 の当年・前年の取引と、API が返す最寄り駅の地点を取得する。"""
+    _ensure_table(conn, TRADE_STATION_TABLE, TILE_LAYER_SCHEMA)
+    today = date.today()
+    quarter = (today.month - 1) // 3 + 1
+    period = {"from": f"{today.year - 1}1", "to": f"{today.year}{quarter}"}
+    cutoff = max(
+        today - timedelta(days=TILE_REFRESH_INTERVAL_DAYS),
+        date(today.year, 3 * quarter - 2, 1) - timedelta(days=1),
+    )
+
+    def fetch_rows(x: int, y: int) -> list[dict]:
+        # 原典の利用案内に従い、タイルのリクエスト間隔を空ける。
+        time.sleep(TRADE_STATION_REQUEST_INTERVAL_SECONDS)
+        body = _fetch_geojson(
+            session, "XPT001", z=TILE_Z, x=x, y=y,
+            extra_params=period, empty_on_not_found=False,
+        )
+        return _trade_station_rows(body, x, y)
+
+    _ingest_tiles(
+        conn,
+        label="XPT001 trade_price_station_points",
+        table=TRADE_STATION_TABLE,
+        schema=TILE_LAYER_SCHEMA,
+        state_table=TRADE_STATION_TILE_STATE,
+        tiles=[tile],
+        fetch_rows=fetch_rows,
+        deadline=time.monotonic() + TRADE_STATION_BUDGET_SECONDS,
+        refresh_cutoff=cutoff,
+    )
+    return conn.execute(
+        f"SELECT 1 FROM {TRADE_STATION_TILE_STATE} WHERE x = ? AND y = ? AND refreshed_on > ?",
+        [*tile, cutoff],
+    ).fetchone() is not None
+
+
+def _trade_station_rows(body: dict, x: int, y: int) -> list[dict]:
+    if not isinstance(body, dict) or body.get("type") != "FeatureCollection":
+        raise ValueError("XPT001 応答が GeoJSON FeatureCollection ではありません")
+    features = body.get("features")
+    if not isinstance(features, list):
+        raise ValueError("XPT001 応答に features の配列がありません")
+    if not features:
+        return []
+    crs = body.get("crs")
+    crs_properties = crs.get("properties") if isinstance(crs, dict) else None
+    if (
+        not isinstance(crs_properties, dict)
+        or crs_properties.get("name") != "urn:ogc:def:crs:EPSG::6668"
+    ):
+        raise ValueError("XPT001 応答の座標参照系が EPSG:6668 ではありません")
+
+    rows = []
+    for feature in features:
+        if not isinstance(feature, dict) or not isinstance(feature.get("properties"), dict):
+            raise ValueError("XPT001 応答に不正な属性があります")
+        geometry = feature.get("geometry")
+        if not isinstance(geometry, dict) or geometry.get("type") != "Point":
+            raise ValueError("XPT001 応答に不正な地点形状があります")
+        coordinates = geometry.get("coordinates")
+        if (
+            not isinstance(coordinates, list)
+            or len(coordinates) != 2
+            or not all(
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and math.isfinite(value)
+                for value in coordinates
+            )
+        ):
+            raise ValueError("XPT001 応答に不正な緯度経度があります")
+        longitude, latitude = coordinates
+        if not (-180 <= longitude <= 180 and -85 <= latitude <= 85):
+            raise ValueError("XPT001 応答に不正な緯度経度があります")
+        # タイル境界に重複して返る場合も同じ地点の取引を二重計上しない。
+        if _lonlat_to_tile(longitude, latitude, TILE_Z) == (x, y):
+            rows.append(_layer_feature_to_row(feature, x, y))
+    # 同一地点・同一属性でも原典の複数行をそのまま保持する。
+    return rows
 
 
 def _layer_feature_to_row(

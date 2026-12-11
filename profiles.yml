@@ -39,3 +39,11 @@ reinfolib:
             # 既定のままだと小さいテーブルがカタログの中に収まり parquet が
             # 1 つも生成されない。fdl commit はインライン化された行を断るので、常に切る
             DATA_INLINING_ROW_LIMIT: 0
+    station_points_pilot:
+      type: duckdb
+      path: "{{ env_var('REINFOLIB_STATION_PILOT_DIR', '') }}/reinfolib.duckdb"
+      database: reinfolib
+      schema: real_estate
+      threads: 1
+      extensions:
+        - spatial
