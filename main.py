@@ -84,9 +84,10 @@ LAND_SCAN_PROGRESS = "reinfolib._source.land_scan_progress"
 LAND_TILE_STATE = "reinfolib._source.land_tile_state"
 LAND_TILE_Z = 13
 LAND_START_YEAR = 1995
+LAND_SEEDS_PATH = Path(__file__).parent / "data" / "land_price_tiles.csv"
 
-# 1 回のビルドで地価タイルの取得に使う時間の上限。全 4685 タイルを一巡すると
-# 5 時間かかり (実測 6分45秒/100タイル)、Apply の打ち切り (180 分) に収まらない。
+# 1 回のビルドで地価タイルの取得に使う時間の上限。全 8254 タイルを一巡すると
+# 数時間かかり、Apply の打ち切り (180 分) に収まらない。
 # 区切って毎日少しずつ回し、どのビルドも必ず公開まで到達させる。
 LAND_BUDGET_SECONDS = 30 * 60
 
@@ -601,10 +602,12 @@ def discover_land_price_tiles(
         return found
 
     _ensure_tile_tables(conn)
+    _seed_known_land_tiles(conn)
     scanned, total = _scan_progress(conn)
     if total != len(scan):
         # 走査範囲が変わった or 初回 → やり直し
         _reset_scan(conn)
+        _seed_known_land_tiles(conn)
         scanned = 0
     if scanned >= len(scan):
         known = _known_land_tiles(conn)
@@ -642,6 +645,42 @@ def _ensure_tile_tables(conn: duckdb.DuckDBPyConnection) -> None:
     conn.execute(
         f"CREATE TABLE IF NOT EXISTS {LAND_SCAN_PROGRESS} (scanned BIGINT, total BIGINT)"
     )
+
+
+def _seed_known_land_tiles(conn: duckdb.DuckDBPyConnection) -> None:
+    """シードタイル一覧から未登録タイルを _source.land_price_tiles に追記する。
+
+    地価公示のみが公表されている時期の走査で欠落していた
+    地価調査のみのタイル（町村部・林地など）を補完し、取得対象に含める。
+    """
+    if not LAND_SEEDS_PATH.exists():
+        return
+    try:
+        new_count = conn.execute(f"""
+            SELECT count(*)
+            FROM read_csv_auto('{LAND_SEEDS_PATH}') s
+            LEFT JOIN {LAND_TILES_TABLE} t
+              ON s.z = t.z AND s.x = t.x AND s.y = t.y
+            WHERE t.x IS NULL
+        """).fetchone()[0]
+        if new_count > 0:
+            conn.execute("BEGIN")
+            conn.execute(f"""
+                INSERT INTO {LAND_TILES_TABLE} (z, x, y)
+                SELECT s.z, s.x, s.y
+                FROM read_csv_auto('{LAND_SEEDS_PATH}') s
+                LEFT JOIN {LAND_TILES_TABLE} t
+                  ON s.z = t.z AND s.x = t.x AND s.y = t.y
+                WHERE t.x IS NULL
+            """)
+            conn.execute("COMMIT")
+            logger.info(
+                "land tiles: added %d seed tiles from %s",
+                new_count,
+                LAND_SEEDS_PATH.name,
+            )
+    except Exception as e:
+        logger.warning("land tiles: failed to seed tiles: %s", e)
 
 
 def _scan_progress(conn: duckdb.DuckDBPyConnection) -> tuple[int, int]:
