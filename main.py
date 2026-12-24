@@ -42,6 +42,12 @@ type YearQuarter = tuple[Year, Quarter]
 TABLE = "reinfolib._source.trade_prices"
 PRICE_CLASSIFICATION = "01"
 START: YearQuarter = (2005, 3)
+# 取引価格は公表された後も、回答が集まるにつれて過去の四半期の件数が増える。
+# 直近のこの数の四半期は、取得済みでも間隔を空けて取り直す。公表前の四半期も数えるので、
+# 公表済みでは最近の 10 四半期ほどになる。それより前は公式の件数と一致し、動かない
+TRADE_REFRESH_QUARTERS = 12
+TRADE_REFRESH_INTERVAL_DAYS = 30
+TRADE_STATE_TABLE = "reinfolib._source.trade_price_fetch_state"
 
 # -- タイル走査の共通設定 --
 # 走査タイルは、日本列島を包含する少数の大矩形 (lon_min, lat_min, lon_max, lat_max)
@@ -280,7 +286,8 @@ def compact_source(conn: duckdb.DuckDBPyConnection) -> None:
     DuckLake は、テーブルのファイルが、カタログの ducklake_schema_versions にある
     そのテーブルの最初の版より前のスナップショットで足したものだと、
     ducklake_merge_adjacent_files で InternalException
-    (Calling GetValueInternal on a value that is NULL) を出す。_source.trade_prices が
+    (Calling GetValueInternal on a value that is NULL) を出す。そのファイルに削除ファイルが
+    付いていると、ducklake_rewrite_data_files も同じ例外を出す。_source.trade_prices が
     これに当たる。まとめるのはカタログを小さくするためで、行は変わらないので、
     このときはそのテーブルをまとめずに次へ進む。失敗は計画の段階で起き、カタログは変わらない
     """
@@ -294,10 +301,10 @@ def compact_source(conn: duckdb.DuckDBPyConnection) -> None:
     skipped = []
     for table in tables:
         name = _sql_str(table)
-        conn.execute(
-            f"CALL ducklake_rewrite_data_files('reinfolib', {name}, schema => '_source', delete_threshold => 0)"
-        )
         try:
+            conn.execute(
+                f"CALL ducklake_rewrite_data_files('reinfolib', {name}, schema => '_source', delete_threshold => 0)"
+            )
             conn.execute(f"CALL ducklake_merge_adjacent_files('reinfolib', {name}, schema => '_source')")
         except duckdb.InternalException as exc:
             logger.warning(
@@ -320,15 +327,26 @@ def ingest_trade_prices(
     areas: list[str],
     quarters: list[YearQuarter],
 ) -> None:
-    """XIT001: 取引価格・成約価格を取得。"""
-    current = quarters[-1]
+    """XIT001: 取引価格を取得。
+
+    直近の TRADE_REFRESH_QUARTERS 四半期は、前に取りに行ってから
+    TRADE_REFRESH_INTERVAL_DAYS 日たつと取り直す。取得日の記録が無いものも取り直す。
+    1 件も持っていない四半期は毎回取りに行く。
+    """
     completed = _completed_pairs(conn)
+    state = _load_trade_state(conn)
+    today = date.today()
+    cutoff = today - timedelta(days=TRADE_REFRESH_INTERVAL_DAYS)
+    recent = set(quarters[-TRADE_REFRESH_QUARTERS:])
     total = len(areas) * len(quarters)
     logger.info("completed: %d / %d pairs", len(completed), total)
 
     fetched = 0
     for area, (year, quarter) in product(areas, quarters):
-        if (area, year, quarter) in completed and (year, quarter) != current:
+        pair = (area, year, quarter)
+        if pair in completed and (
+            (year, quarter) not in recent or state.get(pair, date.min) > cutoff
+        ):
             continue
         fdl_read.refresh(conn)
 
@@ -342,6 +360,7 @@ def ingest_trade_prices(
             logger.info("XIT001 area=%s %dQ%d: empty", area, year, quarter)
             continue
         fetched += 1
+        state[pair] = today
 
         for row in rows:
             row["_area_code"] = area
@@ -363,6 +382,7 @@ def ingest_trade_prices(
 
         logger.info("XIT001 area=%s %dQ%d: %d rows", area, year, quarter, len(rows))
 
+    _save_trade_state(conn, {k: v for k, v in state.items() if k[1:] in recent})
     logger.info("ingest done: %d partitions fetched", fetched)
 
 
@@ -378,6 +398,46 @@ def _completed_pairs(
         }
     except duckdb.CatalogException:
         return set()
+
+
+#: 取引価格を最後に取りに行った日。取り直しの対象になる直近の四半期だけを残す
+_TRADE_STATE_SCHEMA = pa.schema(
+    [
+        ("area_code", pa.string()),
+        ("year", pa.int32()),
+        ("quarter", pa.int32()),
+        ("fetched_on", pa.date32()),
+    ]
+)
+
+
+def _load_trade_state(
+    conn: duckdb.DuckDBPyConnection,
+) -> dict[tuple[str, int, int], date]:
+    conn.execute(
+        f"CREATE TABLE IF NOT EXISTS {TRADE_STATE_TABLE} "
+        "(area_code VARCHAR, year INTEGER, quarter INTEGER, fetched_on DATE)"
+    )
+    rows = conn.execute(
+        f"SELECT area_code, year, quarter, fetched_on FROM {TRADE_STATE_TABLE}"
+    ).fetchall()
+    return {(r[0], r[1], r[2]): r[3] for r in rows}
+
+
+def _save_trade_state(
+    conn: duckdb.DuckDBPyConnection,
+    state: dict[tuple[str, int, int], date],
+) -> None:
+    rows = [
+        {"area_code": area, "year": year, "quarter": quarter, "fetched_on": on}
+        for (area, year, quarter), on in sorted(state.items())
+    ]
+    conn.register("_state", pa.Table.from_pylist(rows, schema=_TRADE_STATE_SCHEMA))
+    conn.execute("BEGIN")
+    conn.execute(f"DELETE FROM {TRADE_STATE_TABLE}")
+    conn.execute(f"INSERT INTO {TRADE_STATE_TABLE} SELECT * FROM _state")
+    conn.execute("COMMIT")
+    conn.unregister("_state")
 
 
 def _latest_appraisal_year(client: ReinfolibClient) -> int:
