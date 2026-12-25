@@ -2,7 +2,8 @@
 select
     "Type" as property_type,
     "Region" as region,
-    "MunicipalityCode" as city_code,
+    -- API は 01〜09 の道県のコードを先頭の 0 なしの 4 桁で返すので、5 桁にそろえる
+    lpad(cast("MunicipalityCode" as varchar), 5, '0') as city_code,
     "Prefecture" as prefecture,
     "Municipality" as city_and_county,
     "DistrictName" as district_name,
