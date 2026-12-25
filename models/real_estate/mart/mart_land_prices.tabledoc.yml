@@ -17,91 +17,181 @@ sources:
   - reinfolib
 columns:
   - name: point_id
-    title: ポイントID
+    title:
+      ja: ポイントID
+      en: Point ID
   - name: land_price_type
-    title: 地価情報区分コード
-    description: 0=地価公示、1=地価調査
+    title:
+      ja: 地価情報区分コード
+      en: Land price information category code
+    description:
+      ja: 0=地価公示、1=地価調査
+      en: 0=地価公示 (Land Price Publication), 1=地価調査 (prefectural land price survey)
   - name: land_price_type_name
-    title: 地価情報区分
+    title:
+      ja: 地価情報区分
+      en: Land price information category
   - name: year
-    title: 価格時点年
+    title:
+      ja: 価格時点年
+      en: Year of valuation date
   - name: standard_lot_number
-    title: 標準地・基準地番号
+    title:
+      ja: 標準地・基準地番号
+      en: Standard site or benchmark site number
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村コード
-    description: 市区町村コード 5 桁（チェックディジット無し）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 市区町村コード 5 桁（チェックディジット無し）
+      en: 5-digit municipality code (without check digit)
     entity: city
   - name: city_and_county
-    title: 市区町村名
-    description: 市区町村名。政令指定都市の区は「横浜市南区」の形
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 市区町村名。政令指定都市の区は「横浜市南区」の形
+      en: Municipality name. Wards of ordinance-designated cities take the form "横浜市南区"
   - name: place_name
-    title: 地名
+    title:
+      ja: 地名
+      en: Place name
   - name: location
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: current_price
-    title: 当年価格
-    description: 円/㎡。use_category が「林地」の地点は円/10a
+    title:
+      ja: 当年価格
+      en: Current year price
+    description:
+      ja: 円/㎡。use_category が「林地」の地点は円/10a
+      en: Yen/㎡. Yen/10a for points whose use_category is "林地"
   - name: last_year_price
-    title: 前年価格
-    description: 円/㎡。use_category が「林地」の地点は円/10a
+    title:
+      ja: 前年価格
+      en: Previous year price
+    description:
+      ja: 円/㎡。use_category が「林地」の地点は円/10a
+      en: Yen/㎡. Yen/10a for points whose use_category is "林地"
   - name: change_rate
-    title: 対前年変動率
+    title:
+      ja: 対前年変動率
+      en: Year-on-year rate of change
     description: '%'
   - name: cadastral_area
-    title: 地積
+    title:
+      ja: 地積
+      en: Registered land area
     description: ㎡
   - name: use_category
-    title: 用途区分
-    description: 住宅地、商業地、工業地等
+    title:
+      ja: 用途区分
+      en: Use category
+    description:
+      ja: 住宅地、商業地、工業地等
+      en: 住宅地 (residential land), 商業地 (commercial land), 工業地 (industrial land), and so on
   - name: area_division
-    title: 区域区分
-    description: 市街化区域、市街化調整区域等
+    title:
+      ja: 区域区分
+      en: Area division
+    description:
+      ja: 市街化区域、市街化調整区域等
+      en: 市街化区域 (urbanization promotion area), 市街化調整区域 (urbanization control area), and so on
   - name: usage_status
-    title: 利用現況
+    title:
+      ja: 利用現況
+      en: Current use
   - name: surrounding_usage
-    title: 周辺の土地の利用現況
+    title:
+      ja: 周辺の土地の利用現況
+      en: Current use of surrounding land
   - name: building_structure
-    title: 建物構造
+    title:
+      ja: 建物構造
+      en: Building structure
   - name: ground_floors
-    title: 地上階数
+    title:
+      ja: 地上階数
+      en: Number of floors above ground
   - name: underground_floors
-    title: 地下階数
+    title:
+      ja: 地下階数
+      en: Number of basement floors
   - name: nearest_station
-    title: 最寄駅名
+    title:
+      ja: 最寄駅名
+      en: Nearest station name
   - name: station_distance
-    title: 最寄駅までの距離
+    title:
+      ja: 最寄駅までの距離
+      en: Distance to the nearest station
   - name: front_road_condition
-    title: 前面道路の状況
+    title:
+      ja: 前面道路の状況
+      en: Front road condition
   - name: front_road_width
-    title: 前面道路の幅員
-    description: 0.1m 単位。60 は幅員 6.0m を表す。0 と 9999 は幅員を表さない。0 は駅前広場に面する地点などに付く。appraisal_reports の front_road_width は m 単位
+    title:
+      ja: 前面道路の幅員
+      en: Front road width
+    description:
+      ja: 0.1m 単位。60 は幅員 6.0m を表す。0 と 9999 は幅員を表さない。0 は駅前広場に面する地点などに付く。appraisal_reports の front_road_width は m 単位
+      en: In 0.1m units. 60 represents a width of 6.0m. 0 and 9999 do not represent a width. 0 is assigned to points such as those facing a station square. front_road_width in appraisal_reports is in m
   - name: zoning_use_category
-    title: 用途地域
+    title:
+      ja: 用途地域
+      en: Use district
   - name: building_coverage_ratio
-    title: 建蔽率
+    title:
+      ja: 建蔽率
+      en: Building coverage ratio
     description: '%'
   - name: floor_area_ratio
-    title: 容積率
+    title:
+      ja: 容積率
+      en: Floor area ratio
     description: '%'
   - name: fireproof_category
-    title: 防火・準防火地域区分
+    title:
+      ja: 防火・準防火地域区分
+      en: Fire prevention or quasi-fire prevention district category
   - name: gas_supply_availability
-    title: ガス供給の有無
+    title:
+      ja: ガス供給の有無
+      en: Availability of gas supply
   - name: water_supply_availability
-    title: 水道供給の有無
+    title:
+      ja: 水道供給の有無
+      en: Availability of water supply
   - name: sewer_supply_availability
-    title: 下水道供給の有無
+    title:
+      ja: 下水道供給の有無
+      en: Availability of sewerage
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
     description: EPSG:6668
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
     description: EPSG:6668
   - name: geom
-    title: 座標
-    description: ポイントジオメトリ (WKB)
+    title:
+      ja: 座標
+      en: Coordinates
+    description:
+      ja: ポイントジオメトリ (WKB)
+      en: Point geometry (WKB)

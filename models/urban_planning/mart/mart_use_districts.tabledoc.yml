@@ -19,40 +19,82 @@ sources:
   - reinfolib
 columns:
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村コード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
     entity: city
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: use_district_code
-    title: 用途地域分類コード
-    description: 原典のコード（1=第１種低層住居専用地域、10=商業地域、11=準工業地域など）。use_district と 1 対 1 に対応する
+    title:
+      ja: 用途地域分類コード
+      en: Use district category code
+    description:
+      ja: 原典のコード（1=第１種低層住居専用地域、10=商業地域、11=準工業地域など）。use_district と 1 対 1 に対応する
+      en: Code of the source data (1=第１種低層住居専用地域 (Category 1 low-rise exclusive residential district), 10=商業地域 (commercial district), 11=準工業地域 (quasi-industrial district), and so on). Corresponds one-to-one with use_district
   - name: use_district
-    title: 用途地域名
+    title:
+      ja: 用途地域名
+      en: Use district name
   - name: decision_date
-    title: 設定年月日
-    description: 最終告示日。原典が和暦・西暦・略記の混在した文字列で公開しているため、そのまま収録している
+    title:
+      ja: 設定年月日
+      en: Designation date
+    description:
+      ja: 最終告示日。原典が和暦・西暦・略記の混在した文字列で公開しているため、そのまま収録している
+      en: Date of the latest public notice. Included as is because the source publishes it as strings mixing Japanese era, calendar year, and abbreviated notations
   - name: decision_classification
-    title: 設定区分
+    title:
+      ja: 設定区分
+      en: Designation category
   - name: decision_maker
-    title: 設定者名
+    title:
+      ja: 設定者名
+      en: Name of the designating authority
   - name: notice_number
-    title: 告示番号
-    description: 最終告示の番号
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: 最終告示の番号
+      en: Number of the latest public notice
   - name: first_notice_number
-    title: 当初告示番号
+    title:
+      ja: 当初告示番号
+      en: Initial public notice number
   - name: first_decision_date
-    title: 当初決定日
+    title:
+      ja: 当初決定日
+      en: Initial decision date
   - name: floor_area_ratio
-    title: 容積率
-    description: 単位は %。原典の「300.0%」のような文字列から数値にしたもの。数値にならない値は NULL
+    title:
+      ja: 容積率
+      en: Floor area ratio
+    description:
+      ja: 単位は %。原典の「300.0%」のような文字列から数値にしたもの。数値にならない値は NULL
+      en: In %. Converted to numbers from strings such as "300.0%" in the source data. Values that cannot be converted to numbers are NULL
   - name: building_coverage_ratio
-    title: 建蔽率
-    description: 単位は %。容積率と同じく原典の文字列から数値にしたもの
+    title:
+      ja: 建蔽率
+      en: Building coverage ratio
+    description:
+      ja: 単位は %。容積率と同じく原典の文字列から数値にしたもの
+      en: In %. Like the floor area ratio, converted to numbers from strings in the source data
   - name: geom
-    title: ポリゴン
-    description: EPSG:6668。タイルで切られて配信される断片を、属性が同じものごとに結合したもの
+    title:
+      ja: ポリゴン
+      en: Polygon
+    description:
+      ja: EPSG:6668。タイルで切られて配信される断片を、属性が同じものごとに結合したもの
+      en: EPSG:6668. Fragments distributed cut by tiles, merged for those with identical attributes

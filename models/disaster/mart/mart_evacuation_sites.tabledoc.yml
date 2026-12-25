@@ -18,47 +18,93 @@ sources:
   - hinanbasho
 columns:
   - name: common_id
-    title: 共通ID
-    description: 国土地理院が付けた ID。「E + 市区町村コード 5 桁 + 連番」
+    title:
+      ja: 共通ID
+      en: Common ID
+    description:
+      ja: 国土地理院が付けた ID。「E + 市区町村コード 5 桁 + 連番」
+      en: ID assigned by 国土地理院 (Geospatial Information Authority of Japan). "E + 市区町村コード 5 桁 + 連番" (E + 5-digit municipality code + sequence number)
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 共通 ID の 2〜6 桁目。政令指定都市は区ではなく市のコード（神戸市は 28100）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 共通 ID の 2〜6 桁目。政令指定都市は区ではなく市のコード（神戸市は 28100）
+      en: Digits 2 to 6 of the common ID. For ordinance-designated cities, the code of the city rather than the ward (28100 for Kobe City)
     entity: city
   - name: prefecture_and_city
-    title: 都道府県名及び市町村名
+    title:
+      ja: 都道府県名及び市町村名
+      en: Prefecture name and municipality name
   - name: facility_name
-    title: 施設・場所名
+    title:
+      ja: 施設・場所名
+      en: Facility or place name
   - name: address
-    title: 住所
+    title:
+      ja: 住所
+      en: Address
   - name: for_flood
-    title: 洪水
+    title:
+      ja: 洪水
+      en: Flood
   - name: for_landslide
-    title: 崖崩れ、土石流及び地滑り
+    title:
+      ja: 崖崩れ、土石流及び地滑り
+      en: Slope failures, debris flows, and landslides
   - name: for_storm_surge
-    title: 高潮
+    title:
+      ja: 高潮
+      en: Storm surge
   - name: for_earthquake
-    title: 地震
+    title:
+      ja: 地震
+      en: Earthquake
   - name: for_tsunami
-    title: 津波
+    title:
+      ja: 津波
+      en: Tsunami
   - name: for_large_fire
-    title: 大規模な火事
+    title:
+      ja: 大規模な火事
+      en: Large-scale fire
   - name: for_inland_flooding
-    title: 内水氾濫
+    title:
+      ja: 内水氾濫
+      en: Inland flooding
   - name: for_volcano
-    title: 火山現象
+    title:
+      ja: 火山現象
+      en: Volcanic phenomena
   - name: same_address_as_shelter
-    title: 指定避難所との住所同一
-    description: true のとき、同じ住所に指定避難所（避難生活を送る施設）もある
+    title:
+      ja: 指定避難所との住所同一
+      en: Same address as designated shelter
+    description:
+      ja: true のとき、同じ住所に指定避難所（避難生活を送る施設）もある
+      en: When true, there is also a designated shelter (a facility for living as evacuees) at the same address
   - name: remarks
-    title: 備考
-    description: 想定収容人数などが原典の書き方のまま入る
+    title:
+      ja: 備考
+      en: Remarks
+    description:
+      ja: 想定収容人数などが原典の書き方のまま入る
+      en: Contains the expected capacity and other information as written in the source data
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: geom
-    title: 位置
+    title:
+      ja: 位置
+      en: Position
     description: EPSG:6668

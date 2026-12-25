@@ -20,21 +20,45 @@ sources:
   - toshi_tobou_tk_000038
 columns:
   - name: mesh_code
-    title: 250m メッシュコード
-    description: 10 桁。3 次メッシュ（8 桁）を 2 分の 1、4 分の 1 に分けた番号を続けたもの
+    title:
+      ja: 250m メッシュコード
+      en: 250m mesh code
+    description:
+      ja: 10 桁。3 次メッシュ（8 桁）を 2 分の 1、4 分の 1 に分けた番号を続けたもの
+      en: 10 digits. The third-level mesh (8 digits) followed by the numbers of its 1/2 and 1/4 subdivisions
   - name: mesh_1km_code
-    title: 3 次メッシュコード
-    description: mesh_code の先頭 8 桁。1km メッシュの統計と結合するときに使う
+    title:
+      ja: 3 次メッシュコード
+      en: 3rd-level mesh code
+    description:
+      ja: mesh_code の先頭 8 桁。1km メッシュの統計と結合するときに使う
+      en: First 8 digits of mesh_code. Used when joining with 1km mesh statistics
   - name: landform_code
-    title: 微地形区分コード
-    description: 28 区分
+    title:
+      ja: 微地形区分コード
+      en: Microtopography class code
+    description:
+      ja: 28 区分
+      en: 28 categories
   - name: landform
-    title: 微地形区分
+    title:
+      ja: 微地形区分
+      en: Microtopography class
   - name: liquefaction_level
-    title: 液状化の発生傾向
-    description: 原典の 6 段階の区分。値と意味の対応は liquefaction_note で読む
+    title:
+      ja: 液状化の発生傾向
+      en: Liquefaction tendency
+    description:
+      ja: 原典の 6 段階の区分。値と意味の対応は liquefaction_note で読む
+      en: 6-level classification of the source data. See liquefaction_note for the correspondence between values and meanings
   - name: liquefaction_note
-    title: 液状化の発生傾向の説明
+    title:
+      ja: 液状化の発生傾向の説明
+      en: Description of the liquefaction tendency
   - name: geom
-    title: メッシュのポリゴン
-    description: EPSG:6668。メッシュコードから組み立てた範囲
+    title:
+      ja: メッシュのポリゴン
+      en: Mesh polygon
+    description:
+      ja: EPSG:6668。メッシュコードから組み立てた範囲
+      en: EPSG:6668. Extent constructed from the mesh code

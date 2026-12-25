@@ -11,70 +11,138 @@ sources:
   - reinfolib
 columns:
   - name: property_type
-    title: 種類
-    description: 宅地(土地と建物)、土地、中古マンション等、農地、林地
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: 宅地(土地と建物)、土地、中古マンション等、農地、林地
+      en: 宅地(土地と建物) (residential land with building), 土地 (land), 中古マンション等 (pre-owned condominiums and the like), 農地 (farmland), 林地 (forest land)
   - name: region
-    title: 地域
+    title:
+      ja: 地域
+      en: Area
   - name: city_code
-    title: 市区町村コード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: district_name
-    title: 地区名
+    title:
+      ja: 地区名
+      en: District name
   - name: trade_price
-    title: 取引価格（総額）
-    description: 円
+    title:
+      ja: 取引価格（総額）
+      en: Transaction price (total)
+    description:
+      ja: 円
+      en: yen
   - name: price_per_unit
-    title: 坪単価
+    title:
+      ja: 坪単価
+      en: Price per tsubo
   - name: floor_plan
-    title: 間取り
+    title:
+      ja: 間取り
+      en: Floor plan
   - name: area
-    title: 面積（平米）
+    title:
+      ja: 面積（平米）
+      en: Area (square meters)
   - name: unit_price
-    title: 平米単価
+    title:
+      ja: 平米単価
+      en: Price per square meter
   - name: land_shape
-    title: 土地の形状
+    title:
+      ja: 土地の形状
+      en: Land shape
   - name: frontage
-    title: 間口（m）
+    title:
+      ja: 間口（m）
+      en: Frontage (m)
   - name: total_floor_area
-    title: 延床面積（平米）
+    title:
+      ja: 延床面積（平米）
+      en: Total floor area (square meters)
   - name: building_year
-    title: 建築年
+    title:
+      ja: 建築年
+      en: Year of construction
   - name: structure
-    title: 建物の構造
+    title:
+      ja: 建物の構造
+      en: Building structure
   - name: use_type
-    title: 用途
+    title:
+      ja: 用途
+      en: Use
   - name: purpose
-    title: 今後の利用目的
+    title:
+      ja: 今後の利用目的
+      en: Intended future use
   - name: direction
-    title: 前面道路の方位
+    title:
+      ja: 前面道路の方位
+      en: Front road direction
   - name: classification
-    title: 前面道路の種類
+    title:
+      ja: 前面道路の種類
+      en: Front road type
   - name: breadth
-    title: 前面道路の幅員（m）
+    title:
+      ja: 前面道路の幅員（m）
+      en: Front road width (m)
   - name: city_planning
-    title: 都市計画
+    title:
+      ja: 都市計画
+      en: City planning
   - name: coverage_ratio
-    title: 建ぺい率（%）
+    title:
+      ja: 建ぺい率（%）
+      en: Building coverage ratio (%)
   - name: floor_area_ratio
-    title: 容積率（%）
+    title:
+      ja: 容積率（%）
+      en: Floor area ratio (%)
   - name: period
-    title: 取引時期
+    title:
+      ja: 取引時期
+      en: Transaction period
   - name: renovation
-    title: 改装
+    title:
+      ja: 改装
+      en: Renovation
   - name: remarks
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: price_category
-    title: 価格区分
+    title:
+      ja: 価格区分
+      en: Price category
   - name: district_code
-    title: 地区コード
+    title:
+      ja: 地区コード
+      en: District code
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: year
-    title: 取得年
+    title:
+      ja: 取得年
+      en: Retrieved year
   - name: quarter
-    title: 取得四半期
+    title:
+      ja: 取得四半期
+      en: Retrieved quarter

@@ -19,38 +19,78 @@ sources:
   - reinfolib
 columns:
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村コード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
     entity: city
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: plan_name
-    title: 計画名
-    description: 原典の表記のまま。空の計画や、名前が二重になっている・半角カナが混ざる計画がある
+    title:
+      ja: 計画名
+      en: Plan name
+    description:
+      ja: 原典の表記のまま。空の計画や、名前が二重になっている・半角カナが混ざる計画がある
+      en: Kept in the notation of the source data. Some plans have an empty name, a doubled name, or a name that includes half-width kana
   - name: plan_type
-    title: 計画区分名
-    description: 地区計画・沿道地区計画・防災街区整備地区計画など
+    title:
+      ja: 計画区分名
+      en: Plan category name
+    description:
+      ja: 地区計画・沿道地区計画・防災街区整備地区計画など
+      en: 地区計画 (district plan), 沿道地区計画 (roadside district plan), 防災街区整備地区計画 (disaster prevention block improvement district plan), and so on
   - name: kubun_id
-    title: 区分コード
-    description: 原典では文字列。地区計画は 1
+    title:
+      ja: 区分コード
+      en: Category code
+    description:
+      ja: 原典では文字列。地区計画は 1
+      en: A string in the source data. 1 for district plans
   - name: decision_classification
-    title: 設定区分
+    title:
+      ja: 設定区分
+      en: Designation category
   - name: decision_date
-    title: 設定年月日
-    description: 最終告示日。原典が和暦・西暦・略記の混在した文字列で公開しているため、そのまま収録している
+    title:
+      ja: 設定年月日
+      en: Designation date
+    description:
+      ja: 最終告示日。原典が和暦・西暦・略記の混在した文字列で公開しているため、そのまま収録している
+      en: Date of the latest public notice. Included as is because the source publishes it as strings mixing Japanese era, calendar year, and abbreviated notations
   - name: decision_maker
-    title: 設定者名
+    title:
+      ja: 設定者名
+      en: Name of the designating authority
   - name: notice_number
-    title: 告示番号
-    description: 最終告示の番号
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: 最終告示の番号
+      en: Number of the latest public notice
   - name: first_notice_number
-    title: 当初告示番号
+    title:
+      ja: 当初告示番号
+      en: Initial public notice number
   - name: first_decision_date
-    title: 当初決定日
+    title:
+      ja: 当初決定日
+      en: Initial decision date
   - name: geom
-    title: ポリゴン
-    description: EPSG:6668。タイルで切られて配信される断片を、属性が同じものごとに結合したもの
+    title:
+      ja: ポリゴン
+      en: Polygon
+    description:
+      ja: EPSG:6668。タイルで切られて配信される断片を、属性が同じものごとに結合したもの
+      en: EPSG:6668. Fragments distributed cut by tiles, merged for those with identical attributes
