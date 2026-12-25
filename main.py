@@ -252,6 +252,8 @@ def main() -> None:
     for cmd in (
         ["deps"],
         ["run", "--target", target],
+        # tests/ の検査。公表値と違う値のまま公開しない
+        ["test", "--target", target],
         ["docs", "generate", "--target", target],
     ):
         result = dbt.invoke(cmd)
