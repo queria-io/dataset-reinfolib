@@ -26,7 +26,8 @@ select
     ) as city_and_county,
     json_extract_string(properties, '$.place_name_ja') as place_name,
     json_extract_string(properties, '$.location') as location,
-    try_cast(regexp_replace(json_extract_string(properties, '$.u_current_years_price_ja'), '[^0-9]', '', 'g') as bigint) as current_price,
+    -- 林地は「31,100,000(円/10a)」のように単位に数字が入るので、数字を全部つなげず、先頭の数だけを取る
+    try_cast(regexp_extract(replace(json_extract_string(properties, '$.u_current_years_price_ja'), ',', ''), '^[0-9]+') as bigint) as current_price,
     try_cast(json_extract_string(properties, '$.last_years_price') as bigint) as last_year_price,
     try_cast(json_extract_string(properties, '$.year_on_year_change_rate') as double) as change_rate,
     try_cast(regexp_replace(json_extract_string(properties, '$.u_cadastral_ja'), '[^0-9]', '', 'g') as bigint) as cadastral_area,
