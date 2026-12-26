@@ -26,6 +26,7 @@ columns:
     description:
       ja: 10 桁。3 次メッシュ（8 桁）を 2 分の 1、4 分の 1 に分けた番号を続けたもの
       en: 10 digits. The third-level mesh (8 digits) followed by the numbers of its 1/2 and 1/4 subdivisions
+    entity: jp.mesh
   - name: mesh_1km_code
     title:
       ja: 3 次メッシュコード
@@ -33,6 +34,7 @@ columns:
     description:
       ja: mesh_code の先頭 8 桁。1km メッシュの統計と結合するときに使う
       en: First 8 digits of mesh_code. Used when joining with 1km mesh statistics
+    entity: jp.mesh
   - name: landform_code
     title:
       ja: 微地形区分コード
