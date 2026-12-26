@@ -19,299 +19,635 @@ sources:
   - reinfolib
 columns:
   - name: year
-    title: 価格時点年
+    title:
+      ja: 価格時点年
+      en: Year of valuation date
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 5桁。address_br の addresses.cities などの city_code と結合できる
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5桁。address_br の addresses.cities などの city_code と結合できる
+      en: 5 digits. Can be joined with city_code in addresses.cities and others of address_br
     entity: city
   - name: use_division_code
-    title: 用途区分コード
-    description: 00=住宅地、03=宅地見込地、05=商業地、07=準工業地、09=工業地、10=調整区域内宅地、13=現況林地、20=林地（都道府県地価調査）
+    title:
+      ja: 用途区分コード
+      en: Use category code
+    description:
+      ja: 00=住宅地、03=宅地見込地、05=商業地、07=準工業地、09=工業地、10=調整区域内宅地、13=現況林地、20=林地（都道府県地価調査）
+      en: 00=住宅地 (residential land), 03=宅地見込地 (prospective residential land), 05=商業地 (commercial land), 07=準工業地 (quasi-industrial land), 09=工業地 (industrial land), 10=調整区域内宅地 (residential land in urbanization control areas), 13=現況林地 (land currently forest), 20=林地 (forest land, prefectural land price survey)
   - name: standard_lot_number
-    title: 標準地番号
-    description: land_prices の standard_lot_number と同じ表記。一意なのは都道府県の中だけ
+    title:
+      ja: 標準地番号
+      en: Standard site number
+    description:
+      ja: land_prices の standard_lot_number と同じ表記。一意なのは都道府県の中だけ
+      en: Same notation as standard_lot_number in land_prices. Unique only within a prefecture
   - name: district_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: use_category
-    title: 用途区分
-    description: 住宅地、商業地、工業地等
+    title:
+      ja: 用途区分
+      en: Use category
+    description:
+      ja: 住宅地、商業地、工業地等
+      en: 住宅地 (residential land), 商業地 (commercial land), 工業地 (industrial land), and so on
   - name: branch_number
-    title: 連番
-    description: 標準地番号の枝番
+    title:
+      ja: 連番
+      en: Sequence number
+    description:
+      ja: 標準地番号の枝番
+      en: Branch number of the standard lot number
   - name: appraised_price
-    title: 1㎡当たりの価格
-    description: この鑑定評価書の評価額。円/㎡
+    title:
+      ja: 1㎡当たりの価格
+      en: Price per 1㎡
+    description:
+      ja: この鑑定評価書の評価額。円/㎡
+      en: Appraised value in this appraisal report. Yen/㎡
   - name: roadside_price_year
-    title: 路線価の年
+    title:
+      ja: 路線価の年
+      en: Roadside land value year
   - name: inheritance_tax_roadside_price
-    title: 相続税路線価
-    description: 円/㎡
+    title:
+      ja: 相続税路線価
+      en: Inheritance tax roadside land value
+    description:
+      ja: 円/㎡
+      en: yen/㎡
   - name: roadside_price_multiplier
-    title: 路線価の倍率
+    title:
+      ja: 路線価の倍率
+      en: Roadside land value multiplier
   - name: roadside_price_multiplier_type
-    title: 路線価の倍率種別
+    title:
+      ja: 路線価の倍率種別
+      en: Roadside land value multiplier type
   - name: location_lot_number
-    title: 所在地番
+    title:
+      ja: 所在地番
+      en: Lot number of the location
   - name: location_residence_indication
-    title: 住居表示
+    title:
+      ja: 住居表示
+      en: Residential address indication
   - name: location_temporary_replotting_number
-    title: 仮換地番号
+    title:
+      ja: 仮換地番号
+      en: Provisional replotting number
   - name: cadastral_area
-    title: 地積
+    title:
+      ja: 地積
+      en: Registered land area
     description: ㎡
   - name: cadastral_area_private_road
-    title: 地積のうち私道分
+    title:
+      ja: 地積のうち私道分
+      en: Private road portion of the registered land area
     description: ㎡
   - name: land_shape
-    title: 形状
+    title:
+      ja: 形状
+      en: Shape
   - name: shape_ratio_frontage
-    title: 形状比（間口）
+    title:
+      ja: 形状比（間口）
+      en: Shape ratio (frontage)
   - name: shape_ratio_depth
-    title: 形状比（奥行）
+    title:
+      ja: 形状比（奥行）
+      en: Shape ratio (depth)
   - name: shape_direction
-    title: 形状の方位
+    title:
+      ja: 形状の方位
+      en: Orientation of the shape
   - name: shape_flatness
-    title: 平坦
+    title:
+      ja: 平坦
+      en: Flatness
   - name: shape_slope
-    title: 傾斜度
-    description: 度
+    title:
+      ja: 傾斜度
+      en: Slope gradient
+    description:
+      ja: 度
+      en: Degrees
   - name: land_use_status
-    title: 土地利用の現況
+    title:
+      ja: 土地利用の現況
+      en: Current land use
   - name: building_structure_code
-    title: 建物構造コード
+    title:
+      ja: 建物構造コード
+      en: Building structure code
   - name: ground_floors
-    title: 地上階数
+    title:
+      ja: 地上階数
+      en: Number of floors above ground
   - name: underground_floors
-    title: 地下階数
+    title:
+      ja: 地下階数
+      en: Number of basement floors
   - name: surrounding_land_use
-    title: 周辺の利用状況
+    title:
+      ja: 周辺の利用状況
+      en: Surrounding land use
   - name: front_road_direction
-    title: 前面道路の方位
+    title:
+      ja: 前面道路の方位
+      en: Front road direction
   - name: front_road_station_front_category
-    title: 前面道路の駅前区分
+    title:
+      ja: 前面道路の駅前区分
+      en: Front road station-front category
   - name: front_road_elevation
-    title: 前面道路の高低位置
+    title:
+      ja: 前面道路の高低位置
+      en: Front road relative elevation
   - name: front_road_width
-    title: 前面道路の幅員
-    description: m。0 は幅員を表さず、駅前広場に面する地点などに付く。land_prices の front_road_width は 0.1m 単位
+    title:
+      ja: 前面道路の幅員
+      en: Front road width
+    description:
+      ja: m。0 は幅員を表さず、駅前広場に面する地点などに付く。land_prices の front_road_width は 0.1m 単位
+      en: m. 0 does not represent a width and is assigned to points such as those facing a station square. front_road_width in land_prices is in 0.1m units
   - name: front_road_pavement
-    title: 前面道路の舗装状況
+    title:
+      ja: 前面道路の舗装状況
+      en: Front road pavement condition
   - name: front_road_type
-    title: 前面道路の道路種別
+    title:
+      ja: 前面道路の道路種別
+      en: Front road type
   - name: side_road_direction
-    title: 側道の方位
+    title:
+      ja: 側道の方位
+      en: Side road direction
   - name: side_road_contact_status
-    title: 側道等の接面状況
+    title:
+      ja: 側道等の接面状況
+      en: Contact with side roads and the like
   - name: water_supply
-    title: 水道
-    description: 1=有、0=無
+    title:
+      ja: 水道
+      en: Water supply
+    description:
+      ja: 1=有、0=無
+      en: 1=有 (available), 0=無 (not available)
   - name: gas_supply
-    title: ガス
-    description: 1=有、0=無
+    title:
+      ja: ガス
+      en: Gas
+    description:
+      ja: 1=有、0=無
+      en: 1=有 (available), 0=無 (not available)
   - name: sewer_supply
-    title: 下水道
-    description: 1=有、0=無
+    title:
+      ja: 下水道
+      en: Sewerage
+    description:
+      ja: 1=有、0=無
+      en: 1=有 (available), 0=無 (not available)
   - name: nearest_station
-    title: 最寄りの交通施設
+    title:
+      ja: 最寄りの交通施設
+      en: Nearest transport facility
   - name: station_distance
-    title: 交通施設までの距離
+    title:
+      ja: 交通施設までの距離
+      en: Distance to the transport facility
     description: m
   - name: station_proximity_category
-    title: 交通施設への近接区分
+    title:
+      ja: 交通施設への近接区分
+      en: Proximity category to the transport facility
   - name: area_division
-    title: 区域区分
-    description: 市街化区域、市街化調整区域等
+    title:
+      ja: 区域区分
+      en: Area division
+    description:
+      ja: 市街化区域、市街化調整区域等
+      en: 市街化区域 (urbanization promotion area), 市街化調整区域 (urbanization control area), and so on
   - name: zoning_use_category
-    title: 用途地域
+    title:
+      ja: 用途地域
+      en: Use district
   - name: building_coverage_ratio
-    title: 指定建ぺい率
+    title:
+      ja: 指定建ぺい率
+      en: Designated building coverage ratio
     description: '%'
   - name: floor_area_ratio
-    title: 指定容積率
+    title:
+      ja: 指定容積率
+      en: Designated floor area ratio
     description: '%'
   - name: fireproof_category
-    title: 防火地域
+    title:
+      ja: 防火地域
+      en: Fire prevention district
   - name: forest_act
-    title: 森林法の規制
+    title:
+      ja: 森林法の規制
+      en: Forest Act restrictions
   - name: natural_park_act
-    title: 自然公園法の規制
+    title:
+      ja: 自然公園法の規制
+      en: Natural Parks Act restrictions
   - name: other_district_1
-    title: その他地域地区等1
+    title:
+      ja: その他地域地区等1
+      en: Other zoning districts and areas 1
   - name: other_district_2
-    title: その他地域地区等2
+    title:
+      ja: その他地域地区等2
+      en: Other zoning districts and areas 2
   - name: other_district_3
-    title: その他地域地区等3
+    title:
+      ja: その他地域地区等3
+      en: Other zoning districts and areas 3
   - name: height_district_1_type
-    title: 高度地区1の種
+    title:
+      ja: 高度地区1の種
+      en: Height control district 1 class
   - name: height_district_1_category
-    title: 高度地区1の高度区分
-    description: 最高、最低等
+    title:
+      ja: 高度地区1の高度区分
+      en: Height control district 1 height category
+    description:
+      ja: 最高、最低等
+      en: 最高 (maximum), 最低 (minimum), and so on
   - name: height_district_1_height
-    title: 高度地区1の高度
+    title:
+      ja: 高度地区1の高度
+      en: Height control district 1 height
     description: m
   - name: height_district_2_type
-    title: 高度地区2の種
+    title:
+      ja: 高度地区2の種
+      en: Height control district 2 class
   - name: height_district_2_category
-    title: 高度地区2の高度区分
-    description: 最高、最低等
+    title:
+      ja: 高度地区2の高度区分
+      en: Height control district 2 height category
+    description:
+      ja: 最高、最低等
+      en: 最高 (maximum), 最低 (minimum), and so on
   - name: height_district_2_height
-    title: 高度地区2の高度
+    title:
+      ja: 高度地区2の高度
+      en: Height control district 2 height
     description: m
   - name: standard_building_coverage_ratio
-    title: 基準建ぺい率
+    title:
+      ja: 基準建ぺい率
+      en: Standard building coverage ratio
     description: '%'
   - name: standard_floor_area_ratio
-    title: 基準容積率
+    title:
+      ja: 基準容積率
+      en: Standard floor area ratio
     description: '%'
   - name: natural_environment_code_1
-    title: 自然環境等コード1
+    title:
+      ja: 自然環境等コード1
+      en: Natural environment and related code 1
   - name: natural_environment_code_2
-    title: 自然環境等コード2
+    title:
+      ja: 自然環境等コード2
+      en: Natural environment and related code 2
   - name: natural_environment_code_3
-    title: 自然環境等コード3
+    title:
+      ja: 自然環境等コード3
+      en: Natural environment and related code 3
   - name: natural_environment_note
-    title: 自然環境等の文言
+    title:
+      ja: 自然環境等の文言
+      en: Natural environment and related remarks
   - name: comparison_method_price
-    title: 取引事例比較法による比準価格
-    description: 円/㎡。適用していない場合は0
+    title:
+      ja: 取引事例比較法による比準価格
+      en: Indicated price by the sales comparison approach
+    description:
+      ja: 円/㎡。適用していない場合は0
+      en: Yen/㎡. 0 if not applied
   - name: deduction_method_price
-    title: 控除法による控除後価格
-    description: 円/㎡。適用していない場合は0
+    title:
+      ja: 控除法による控除後価格
+      en: Price after deduction by the deduction method
+    description:
+      ja: 円/㎡。適用していない場合は0
+      en: Yen/㎡. 0 if not applied
   - name: income_method_price
-    title: 収益還元法による収益価格
-    description: 円/㎡。適用していない場合は0
+    title:
+      ja: 収益還元法による収益価格
+      en: Income value by the income capitalization approach
+    description:
+      ja: 円/㎡。適用していない場合は0
+      en: Yen/㎡. 0 if not applied
   - name: cost_method_price
-    title: 原価法による積算価格
-    description: 円/㎡。適用していない場合は0
+    title:
+      ja: 原価法による積算価格
+      en: Cost value by the cost approach
+    description:
+      ja: 円/㎡。適用していない場合は0
+      en: Yen/㎡. 0 if not applied
   - name: development_method_price
-    title: 開発法による価格
-    description: 円/㎡。適用していない場合は0
+    title:
+      ja: 開発法による価格
+      en: Price by the development method
+    description:
+      ja: 円/㎡。適用していない場合は0
+      en: Yen/㎡. 0 if not applied
   - name: comparable_a_trade_price
-    title: 比準価格算定内訳 事例a 取引価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例a 取引価格
+      en: 'Sales comparison breakdown: comparable a transaction price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_a_estimated_price
-    title: 比準価格算定内訳 事例a 推定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例a 推定価格
+      en: 'Sales comparison breakdown: comparable a estimated price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_a_standard_price
-    title: 比準価格算定内訳 事例a 標準価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例a 標準価格
+      en: 'Sales comparison breakdown: comparable a standard price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_a_assessed_price
-    title: 比準価格算定内訳 事例a 査定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例a 査定価格
+      en: 'Sales comparison breakdown: comparable a assessed price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_b_trade_price
-    title: 比準価格算定内訳 事例b 取引価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例b 取引価格
+      en: 'Sales comparison breakdown: comparable b transaction price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_b_estimated_price
-    title: 比準価格算定内訳 事例b 推定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例b 推定価格
+      en: 'Sales comparison breakdown: comparable b estimated price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_b_standard_price
-    title: 比準価格算定内訳 事例b 標準価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例b 標準価格
+      en: 'Sales comparison breakdown: comparable b standard price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_b_assessed_price
-    title: 比準価格算定内訳 事例b 査定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例b 査定価格
+      en: 'Sales comparison breakdown: comparable b assessed price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_c_trade_price
-    title: 比準価格算定内訳 事例c 取引価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例c 取引価格
+      en: 'Sales comparison breakdown: comparable c transaction price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_c_estimated_price
-    title: 比準価格算定内訳 事例c 推定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例c 推定価格
+      en: 'Sales comparison breakdown: comparable c estimated price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_c_standard_price
-    title: 比準価格算定内訳 事例c 標準価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例c 標準価格
+      en: 'Sales comparison breakdown: comparable c standard price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_c_assessed_price
-    title: 比準価格算定内訳 事例c 査定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例c 査定価格
+      en: 'Sales comparison breakdown: comparable c assessed price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_d_trade_price
-    title: 比準価格算定内訳 事例d 取引価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例d 取引価格
+      en: 'Sales comparison breakdown: comparable d transaction price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_d_estimated_price
-    title: 比準価格算定内訳 事例d 推定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例d 推定価格
+      en: 'Sales comparison breakdown: comparable d estimated price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_d_standard_price
-    title: 比準価格算定内訳 事例d 標準価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例d 標準価格
+      en: 'Sales comparison breakdown: comparable d standard price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_d_assessed_price
-    title: 比準価格算定内訳 事例d 査定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例d 査定価格
+      en: 'Sales comparison breakdown: comparable d assessed price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_e_trade_price
-    title: 比準価格算定内訳 事例e 取引価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例e 取引価格
+      en: 'Sales comparison breakdown: comparable e transaction price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_e_estimated_price
-    title: 比準価格算定内訳 事例e 推定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例e 推定価格
+      en: 'Sales comparison breakdown: comparable e estimated price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_e_standard_price
-    title: 比準価格算定内訳 事例e 標準価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例e 標準価格
+      en: 'Sales comparison breakdown: comparable e standard price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: comparable_e_assessed_price
-    title: 比準価格算定内訳 事例e 査定価格
-    description: 円/㎡。事例が無い場合は0
+    title:
+      ja: 比準価格算定内訳 事例e 査定価格
+      en: 'Sales comparison breakdown: comparable e assessed price'
+    description:
+      ja: 円/㎡。事例が無い場合は0
+      en: Yen/㎡. 0 if there is no comparable transaction
   - name: cost_raw_land_price
-    title: 積算価格算定内訳 素地の取得価格
-    description: 円/㎡
+    title:
+      ja: 積算価格算定内訳 素地の取得価格
+      en: 'Cost approach breakdown: raw land acquisition price'
+    description:
+      ja: 円/㎡
+      en: yen/㎡
   - name: cost_development_work
-    title: 積算価格算定内訳 造成工事費
-    description: 円/㎡
+    title:
+      ja: 積算価格算定内訳 造成工事費
+      en: 'Cost approach breakdown: land development cost'
+    description:
+      ja: 円/㎡
+      en: yen/㎡
   - name: cost_replacement_cost
-    title: 積算価格算定内訳 再調達原価
-    description: 円/㎡
+    title:
+      ja: 積算価格算定内訳 再調達原価
+      en: 'Cost approach breakdown: replacement cost'
+    description:
+      ja: 円/㎡
+      en: yen/㎡
   - name: income_gross_revenue
-    title: 収益価格算定内訳 総収益
-    description: 円
+    title:
+      ja: 収益価格算定内訳 総収益
+      en: 'Income approach breakdown: gross revenue'
+    description:
+      ja: 円
+      en: yen
   - name: income_total_expense
-    title: 収益価格算定内訳 総費用
-    description: 円
+    title:
+      ja: 収益価格算定内訳 総費用
+      en: 'Income approach breakdown: total expenses'
+    description:
+      ja: 円
+      en: yen
   - name: income_net_revenue
-    title: 収益価格算定内訳 純収益
-    description: 円
+    title:
+      ja: 収益価格算定内訳 純収益
+      en: 'Income approach breakdown: net income'
+    description:
+      ja: 円
+      en: yen
   - name: income_net_revenue_building
-    title: 収益価格算定内訳 建物に帰属する純収益
-    description: 円
+    title:
+      ja: 収益価格算定内訳 建物に帰属する純収益
+      en: 'Income approach breakdown: net income attributable to the building'
+    description:
+      ja: 円
+      en: yen
   - name: income_net_revenue_land
-    title: 収益価格算定内訳 土地に帰属する純収益
-    description: 円
+    title:
+      ja: 収益価格算定内訳 土地に帰属する純収益
+      en: 'Income approach breakdown: net income attributable to the land'
+    description:
+      ja: 円
+      en: yen
   - name: income_net_revenue_adjusted
-    title: 収益価格算定内訳 未収入期間修正後の純収益
-    description: 円
+    title:
+      ja: 収益価格算定内訳 未収入期間修正後の純収益
+      en: 'Income approach breakdown: net income adjusted for the non-income period'
+    description:
+      ja: 円
+      en: yen
   - name: income_capitalization_rate
-    title: 収益価格算定内訳 還元利回り
+    title:
+      ja: 収益価格算定内訳 還元利回り
+      en: 'Income approach breakdown: capitalization rate'
     description: '%'
   - name: development_revenue_present_value
-    title: 開発法価格算定内訳 収入の現価の総和
-    description: 円
+    title:
+      ja: 開発法価格算定内訳 収入の現価の総和
+      en: 'Development method breakdown: total present value of income'
+    description:
+      ja: 円
+      en: yen
   - name: development_expense_present_value
-    title: 開発法価格算定内訳 支出の現価の総和
-    description: 円
+    title:
+      ja: 開発法価格算定内訳 支出の現価の総和
+      en: 'Development method breakdown: total present value of expenditure'
+    description:
+      ja: 円
+      en: yen
   - name: development_return_rate
-    title: 開発法価格算定内訳 投下資本収益率
+    title:
+      ja: 開発法価格算定内訳 投下資本収益率
+      en: 'Development method breakdown: return on invested capital'
     description: '%'
   - name: development_unit_sales_price
-    title: 開発法価格算定内訳 販売単価（住宅）
-    description: 円/㎡
+    title:
+      ja: 開発法価格算定内訳 販売単価（住宅）
+      en: 'Development method breakdown: unit sales price (residential)'
+    description:
+      ja: 円/㎡
+      en: yen/㎡
   - name: development_saleable_floor_area
-    title: 開発法価格算定内訳 分譲可能床面積
+    title:
+      ja: 開発法価格算定内訳 分譲可能床面積
+      en: 'Development method breakdown: saleable floor area'
     description: ㎡
   - name: development_construction_cost
-    title: 開発法価格算定内訳 建築工事費
-    description: 円/㎡
+    title:
+      ja: 開発法価格算定内訳 建築工事費
+      en: 'Development method breakdown: building construction cost'
+    description:
+      ja: 円/㎡
+      en: yen/㎡
   - name: development_total_floor_area
-    title: 開発法価格算定内訳 延床面積
+    title:
+      ja: 開発法価格算定内訳 延床面積
+      en: 'Development method breakdown: total floor area'
     description: ㎡
   - name: published_price
-    title: 公示価格
-    description: 鑑定評価書に記載された価格。円/㎡。公表された公示価格とは一致しないことがあり、公表値は land_prices の current_price にある
+    title:
+      ja: 公示価格
+      en: Officially published land price
+    description:
+      ja: 鑑定評価書に記載された価格。円/㎡。公表された公示価格とは一致しないことがあり、公表値は land_prices の current_price にある
+      en: Price stated in the appraisal report. Yen/㎡. It may differ from the officially announced posted land price; the published value is in current_price of land_prices
   - name: change_rate
-    title: 変動率
-    description: この鑑定評価書の評価額の対前年変動率。%
+    title:
+      ja: 変動率
+      en: Rate of change
+    description:
+      ja: この鑑定評価書の評価額の対前年変動率。%
+      en: Year-on-year rate of change of the appraised value in this appraisal report. %
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
     description: EPSG:6668
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
     description: EPSG:6668
   - name: geom
-    title: 標準地の位置
-    description: EPSG:6668 のポイント
+    title:
+      ja: 標準地の位置
+      en: Standard site location
+    description:
+      ja: EPSG:6668 のポイント
+      en: Point in EPSG:6668

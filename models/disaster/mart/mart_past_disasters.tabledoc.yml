@@ -18,21 +18,45 @@ sources:
   - download
 columns:
   - name: disaster_type_code
-    title: 災害分類コード
-    description: 11=浸水域等、12=堤防決壊箇所等、13=高潮浸水域等、14=高潮破堤箇所等、21=がけ崩れ等、22=地すべり等、23=河道閉塞箇所等、24=土石流等、33=液状化、34=地震土砂災害、37=津波高、38=津波浸水域
+    title:
+      ja: 災害分類コード
+      en: Disaster classification code
+    description:
+      ja: 11=浸水域等、12=堤防決壊箇所等、13=高潮浸水域等、14=高潮破堤箇所等、21=がけ崩れ等、22=地すべり等、23=河道閉塞箇所等、24=土石流等、33=液状化、34=地震土砂災害、37=津波高、38=津波浸水域
+      en: 11=浸水域等 (inundation areas and the like), 12=堤防決壊箇所等 (levee breach points and the like), 13=高潮浸水域等 (storm surge inundation areas and the like), 14=高潮破堤箇所等 (storm surge levee breach points and the like), 21=がけ崩れ等 (slope collapses and the like), 22=地すべり等 (landslides and the like), 23=河道閉塞箇所等 (river channel blockage points and the like), 24=土石流等 (debris flows and the like), 33=液状化 (liquefaction), 34=地震土砂災害 (earthquake-induced sediment disasters), 37=津波高 (tsunami height), 38=津波浸水域 (tsunami inundation areas)
   - name: disaster_type
-    title: 災害の種類
+    title:
+      ja: 災害の種類
+      en: Disaster type
   - name: disaster_date_text
-    title: 発生年月日（原典の表記）
-    description: 8 桁の西暦年月日。分からない部分は 0 で埋まる（19810000 は 1981 年で月日不明、00000000 は年代不明）
+    title:
+      ja: 発生年月日（原典の表記）
+      en: Occurrence date (as written in the source)
+    description:
+      ja: 8 桁の西暦年月日。分からない部分は 0 で埋まる（19810000 は 1981 年で月日不明、00000000 は年代不明）
+      en: 8-digit calendar year, month, and day. Unknown parts are filled with 0 (19810000 is 1981 with unknown month and day, and 00000000 is unknown year)
   - name: disaster_year
-    title: 発生年
-    description: 年が分からない記録は NULL
+    title:
+      ja: 発生年
+      en: Year of occurrence
+    description:
+      ja: 年が分からない記録は NULL
+      en: NULL for records with unknown year
   - name: disaster_date
-    title: 発生年月日
-    description: 年月日がすべて分かる記録だけ日付が入る
+    title:
+      ja: 発生年月日
+      en: Occurrence date
+    description:
+      ja: 年月日がすべて分かる記録だけ日付が入る
+      en: A date is present only for records whose year, month, and day are all known
   - name: source_document
-    title: 資料名（発行者）
+    title:
+      ja: 資料名（発行者）
+      en: Document name (publisher)
   - name: geom
-    title: 形状
-    description: EPSG:6668。点・線・面が混ざる
+    title:
+      ja: 形状
+      en: Shape
+    description:
+      ja: EPSG:6668。点・線・面が混ざる
+      en: EPSG:6668. A mix of points, lines, and polygons

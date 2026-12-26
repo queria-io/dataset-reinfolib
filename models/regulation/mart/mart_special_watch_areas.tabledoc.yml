@@ -16,7 +16,11 @@ sources:
   - kuiki
 columns:
   - name: area_name
-    title: 特別注視区域名
+    title:
+      ja: 特別注視区域名
+      en: Special watch area name
   - name: geom
-    title: 区域のポリゴン
+    title:
+      ja: 区域のポリゴン
+      en: Area polygon
     description: EPSG:6668
