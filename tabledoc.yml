@@ -64,10 +64,18 @@ spatial_coverage:
 update_frequency: daily
 schemas:
   - name: real_estate
-    title: 不動産価格情報
+    title:
+      ja: 不動産価格情報
+      en: Real estate prices
   - name: urban_planning
-    title: 都市計画決定GISデータ
+    title:
+      ja: 都市計画決定GISデータ
+      en: City planning GIS data
   - name: disaster
-    title: 防災情報
+    title:
+      ja: 防災情報
+      en: Disaster prevention
   - name: regulation
-    title: 土地利用の規制
+    title:
+      ja: 土地利用の規制
+      en: Land use regulations
