@@ -12,16 +12,28 @@ description:
     This service uses the API function of the Real Estate Information Library of the Ministry of Land, Infrastructure, Transport and Tourism, but the timeliness, accuracy, and completeness of the information provided are not guaranteed.
 image: cover.png
 topics:
-  - 不動産
-  - 価格
-  - 取引
-  - 地価
-  - 鑑定評価
-  - 都市計画
-  - 用途地域
-  - 液状化
-  - 避難場所
-  - 国土交通省
+  ja:
+    - 不動産
+    - 価格
+    - 取引
+    - 地価
+    - 鑑定評価
+    - 都市計画
+    - 用途地域
+    - 液状化
+    - 避難場所
+    - 国土交通省
+  en:
+    - real estate
+    - prices
+    - transactions
+    - land prices
+    - appraisals
+    - city planning
+    - zoning districts
+    - liquefaction
+    - evacuation sites
+    - Ministry of Land, Infrastructure, Transport and Tourism
 synonyms:
   - 不動産取引価格
   - 地価公示
