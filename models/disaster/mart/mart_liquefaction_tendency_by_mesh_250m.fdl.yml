@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster.liquefaction_tendency_by_mesh_250m
 title:
   ja: 地形区分に基づく液状化の発生傾向
   en: Liquefaction tendency based on landform classification
