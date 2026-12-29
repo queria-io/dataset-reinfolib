@@ -1,0 +1,211 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: real_estate.land_prices
+title:
+  ja: 地価公示・地価調査ポイント
+  en: Official land price and prefectural land price survey points
+description:
+  ja: '地価公示・都道府県地価調査の地点ごとの価格を、1 地点 1 年で 1 行に持つテーブルです。1995 年からで、所在地・座標・価格と前年比・地積・用途・最寄駅・法令上の規制を持ちます。
+
+
+    - land_price_type で地価公示（0）と地価調査（1）を区別します
+
+    - 価格は 1 ㎡あたりの円です。use_category が「林地」の地点だけは 10 アールあたりの円なので、ほかの用途と混ぜて集計しないでください'
+  en: 'The prices at the points of the Official Land Price Announcement and the Prefectural
+    Land Price Survey, one row per point per year. It starts in 1995 and has the address,
+    coordinates, price and year-on-year change, lot area, land use, nearest station,
+    and legal regulations.
+
+
+    - land_price_type tells the Official Land Price Announcement (0) from the Prefectural
+    Land Price Survey (1).
+
+    - Prices are in yen per square meter. Only the points whose use_category is 林地
+    (forest land) are in yen per 10 ares, so do not aggregate them together with other
+    uses.'
+sources:
+- reinfolib
+columns:
+- name: point_id
+  title:
+    ja: ポイントID
+    en: Point ID
+- name: land_price_type
+  title:
+    ja: 地価情報区分コード
+    en: Land price information category code
+  description:
+    ja: 0=地価公示、1=地価調査
+    en: 0=地価公示 (Land Price Publication), 1=地価調査 (prefectural land price survey)
+- name: land_price_type_name
+  title:
+    ja: 地価情報区分
+    en: Land price information category
+- name: year
+  title:
+    ja: 価格時点年
+    en: Year of valuation date
+- name: standard_lot_number
+  title:
+    ja: 標準地・基準地番号
+    en: Standard site or benchmark site number
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  entity: jp.prefecture
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 市区町村コード 5 桁（チェックディジット無し）
+    en: 5-digit municipality code (without check digit)
+  entity: jp.city
+- name: city_and_county
+  title:
+    ja: 市区町村名
+    en: Municipality name
+  description:
+    ja: 市区町村名。政令指定都市の区は「横浜市南区」の形
+    en: Municipality name. Wards of ordinance-designated cities take the form "横浜市南区"
+- name: place_name
+  title:
+    ja: 地名
+    en: Place name
+- name: location
+  title:
+    ja: 所在地
+    en: Location
+- name: current_price
+  title:
+    ja: 当年価格
+    en: Current year price
+  description:
+    ja: 円/㎡。use_category が「林地」の地点は円/10a
+    en: Yen/㎡. Yen/10a for points whose use_category is "林地"
+- name: last_year_price
+  title:
+    ja: 前年価格
+    en: Previous year price
+  description:
+    ja: 円/㎡。use_category が「林地」の地点は円/10a
+    en: Yen/㎡. Yen/10a for points whose use_category is "林地"
+- name: change_rate
+  title:
+    ja: 対前年変動率
+    en: Year-on-year rate of change
+  description: '%'
+- name: cadastral_area
+  title:
+    ja: 地積
+    en: Registered land area
+  description: ㎡
+- name: use_category
+  title:
+    ja: 用途区分
+    en: Use category
+  description:
+    ja: 住宅地、商業地、工業地等
+    en: 住宅地 (residential land), 商業地 (commercial land), 工業地 (industrial land), and
+      so on
+- name: area_division
+  title:
+    ja: 区域区分
+    en: Area division
+  description:
+    ja: 市街化区域、市街化調整区域等
+    en: 市街化区域 (urbanization promotion area), 市街化調整区域 (urbanization control area),
+      and so on
+- name: usage_status
+  title:
+    ja: 利用現況
+    en: Current use
+- name: surrounding_usage
+  title:
+    ja: 周辺の土地の利用現況
+    en: Current use of surrounding land
+- name: building_structure
+  title:
+    ja: 建物構造
+    en: Building structure
+- name: ground_floors
+  title:
+    ja: 地上階数
+    en: Number of floors above ground
+- name: underground_floors
+  title:
+    ja: 地下階数
+    en: Number of basement floors
+- name: nearest_station
+  title:
+    ja: 最寄駅名
+    en: Nearest station name
+- name: station_distance
+  title:
+    ja: 最寄駅までの距離
+    en: Distance to the nearest station
+- name: front_road_condition
+  title:
+    ja: 前面道路の状況
+    en: Front road condition
+- name: front_road_width
+  title:
+    ja: 前面道路の幅員
+    en: Front road width
+  description:
+    ja: 0.1m 単位。60 は幅員 6.0m を表す。0 と 9999 は幅員を表さない。0 は駅前広場に面する地点などに付く。appraisal_reports
+      の front_road_width は m 単位
+    en: In 0.1m units. 60 represents a width of 6.0m. 0 and 9999 do not represent
+      a width. 0 is assigned to points such as those facing a station square. front_road_width
+      in appraisal_reports is in m
+- name: zoning_use_category
+  title:
+    ja: 用途地域
+    en: Use district
+- name: building_coverage_ratio
+  title:
+    ja: 建蔽率
+    en: Building coverage ratio
+  description: '%'
+- name: floor_area_ratio
+  title:
+    ja: 容積率
+    en: Floor area ratio
+  description: '%'
+- name: fireproof_category
+  title:
+    ja: 防火・準防火地域区分
+    en: Fire prevention or quasi-fire prevention district category
+- name: gas_supply_availability
+  title:
+    ja: ガス供給の有無
+    en: Availability of gas supply
+- name: water_supply_availability
+  title:
+    ja: 水道供給の有無
+    en: Availability of water supply
+- name: sewer_supply_availability
+  title:
+    ja: 下水道供給の有無
+    en: Availability of sewerage
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+  description: EPSG:6668
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+  description: EPSG:6668
+- name: geom
+  title:
+    ja: 座標
+    en: Coordinates
+  description:
+    ja: ポイントジオメトリ (WKB)
+    en: Point geometry (WKB)

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: real_estate
+title:
+  ja: 不動産価格情報
+  en: Real estate prices

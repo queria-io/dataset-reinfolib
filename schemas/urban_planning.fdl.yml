@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: urban_planning
+title:
+  ja: 都市計画決定GISデータ
+  en: City planning GIS data

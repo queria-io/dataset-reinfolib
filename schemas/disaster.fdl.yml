@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: disaster
+title:
+  ja: 防災情報
+  en: Disaster prevention
