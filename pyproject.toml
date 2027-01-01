@@ -9,5 +9,4 @@ dependencies = [
     "requests>=2.32",
     "pyarrow",
     "duckdb>=2.0.1",
-    "fdl-cli>=0.39.1",
 ]
