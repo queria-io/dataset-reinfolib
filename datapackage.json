@@ -97,6 +97,15 @@
   "fdl:id": "01a2b0eb-eaad-79d7-b779-6265854c941c",
   "repository": "https://github.com/queria-io/dataset-reinfolib",
   "fdl:undescribed": "hidden",
+  "documents": [
+    "semantics/municipalities.ossie.yaml"
+  ],
+  "fdl:dependencies": {
+    "lg_code": {
+      "url": "https://data.queria.io/datasets/queria/lg_code/",
+      "version": "=1.4.0"
+    }
+  },
   "fdl:dbt": {
     "manifest": "target/manifest.json",
     "sql": true

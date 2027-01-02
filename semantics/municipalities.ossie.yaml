@@ -1,0 +1,39 @@
+version: 0.3.0.dev0
+name: municipalities
+datasets:
+  - name: land_prices
+    source:
+      kind: table
+      identifier: [real_estate, land_prices]
+    fields:
+      - name: prefecture_code
+        expression: {sql: prefecture_code}
+      - name: city_code
+        expression: {sql: city_code}
+  - name: prefectures
+    source:
+      kind: table
+      identifier: [lg_code, main, prefectures]
+    fields:
+      - name: id
+        expression: {sql: id}
+  - name: cities5
+    source:
+      kind: table
+      identifier: [lg_code, main, cities5]
+    fields:
+      - name: id
+        expression: {sql: id}
+relationships:
+  - name: land_prices_to_prefectures
+    from: land_prices
+    to: prefectures
+    from_columns: [prefecture_code]
+    to_columns: [id]
+    cardinality: ManyToOne
+  - name: land_prices_to_cities5
+    from: land_prices
+    to: cities5
+    from_columns: [city_code]
+    to_columns: [id]
+    cardinality: ManyToOne
