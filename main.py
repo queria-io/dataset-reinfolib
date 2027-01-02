@@ -632,9 +632,13 @@ def _latest_land_year(client: ReinfolibClient) -> int:
     """当年の地価公示が公開済みかを代表タイルで確認し、最新の有効年を返す。"""
     px, py = _lonlat_to_tile(139.767, 35.681, LAND_TILE_Z)  # 東京駅周辺
     current = date.today().year
-    for year in (current, current - 1):
-        if _fetch_land_features(client, z=LAND_TILE_Z, x=px, y=py, year=year):
-            return year
+    try:
+        if _fetch_land_features(client, z=LAND_TILE_Z, x=px, y=py, year=current):
+            return current
+    except requests.HTTPError as error:
+        # 公表前の年を指定すると 400 が返る
+        if error.response.status_code != 400:
+            raise
     return current - 1
 
 
